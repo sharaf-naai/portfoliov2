@@ -35,7 +35,7 @@ function Panel({ s, i }: { s: Service; i: number }) {
         </div>
         <div className="grid flex-1 items-center gap-6 md:grid-cols-[1.1fr_1fr]">
           <div className="order-2 md:order-1">
-            <h3 id={`${s.id}-title`} className="overflow-hidden pb-[0.06em] font-display text-[clamp(52px,8vw,140px)] leading-[0.85] tracking-[-0.04em]">
+            <h3 id={`${s.id}-title`} className="overflow-hidden pb-[0.06em] font-display text-[clamp(34px,12vw,140px)] md:text-[clamp(48px,6.6vw,140px)] leading-[0.85] tracking-[-0.04em]">
               <span data-title className="inline-block">{s.title}</span>
             </h3>
             <p data-fade className="mt-6 max-w-md text-[15px] leading-relaxed opacity-80">{s.description}</p>
