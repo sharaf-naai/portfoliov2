@@ -4,6 +4,7 @@
 Personal portfolio of **Sharaf Naai** (web developer, Morocco). A bold, Awwwards-style one-page site,
 originally based on a studio landing page reference, now rewritten in the first person ("I", not "we").
 Repo: https://github.com/sharaf-naai/portfoliov2 (private).
+Live: https://portfoliov2-silk-pi.vercel.app (Vercel project `portfoliov2`; every push to `main` deploys).
 
 Signature idea: **the visitor paints on the page with their cursor** (a thick brush trail that sits behind
 the content and fades away). The normal system cursor is kept: no custom cursor, no 3D objects.
