@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-red: #e10600;
+  --color-ink: #0b0b0f;
+  --color-cream: #efebe3;
+  --font-display: var(--font-archivo), "Arial Black", sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-name: var(--font-signature), cursive;
+  --font-logo: var(--font-orbitron), var(--font-archivo), sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+:root {
+  --red: #e10600;
+  --ink: #0b0b0f;
+  --cream: #efebe3;
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+
+body {
+  background: var(--ink);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--cream);
+}
+
+/* Paint sits between each section's background and its content:
+   the section is the positioning box for its <PaintSurface> canvas, and every other child stacks above it.
+   In the base layer so utilities like `sticky`/`absolute` still win. */
+@layer base {
+  :where([data-trail]) { position: relative; }
+  :where([data-trail]) > :where(:not([data-paint])) { position: relative; }
+}
+
+/* Scrollbar: red thumb on an ink track (standard props for Firefox/Chrome, ::-webkit-* for Safari) */
+html { scrollbar-color: var(--red) var(--ink); }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { background: var(--red); border-radius: 999px; border: 2px solid var(--ink); }
+::-webkit-scrollbar-thumb:hover { background: var(--cream); }
+
+/* Link hover = the one brand color that is neither the section's background nor its text:
+   cream on red sections (ink paint), red on cream and ink sections (red paint).
+   In the base layer so links with their own hover utilities (pills, service tabs) keep theirs. */
+@layer base {
+  :where([data-trail]) a { transition: color 0.2s, opacity 0.2s; }
+  [data-trail="ink"] a:is(:hover, :focus-visible) { color: var(--cream); }
+  [data-trail="red"] a:is(:hover, :focus-visible) { color: var(--red); }
+}
