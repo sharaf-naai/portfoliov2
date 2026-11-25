@@ -34,9 +34,9 @@ export default function Process() {
   return (
     <section ref={root} id="process" data-trail="ink" data-nav="ink" className="bg-red px-4 pb-20 pt-20 text-ink md:px-8 md:pb-28">
       <PaintSurface />
-      <div className="flex justify-between">
-        <MonoLabel>{processSteps.label}</MonoLabel>
-        <MonoLabel>{processSteps.meta}</MonoLabel>
+      <div className="flex justify-between gap-6">
+        <MonoLabel className="shrink-0">{processSteps.label}</MonoLabel>
+        <MonoLabel className="text-right">{processSteps.meta}</MonoLabel>
       </div>
 
       <div className="mt-16 flex flex-col gap-6 md:mt-24 md:flex-row md:items-end md:justify-between">

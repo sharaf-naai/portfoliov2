@@ -3,6 +3,9 @@ import { useEffect, useRef } from "react";
 
 export const CLEAR_EVENT = "paint:clear";
 
+// keep in sync with the `paint:` variant in globals.css
+export const PAINT_QUERY = "(hover: hover) and (pointer: fine) and (min-width: 768px)";
+
 const COLORS = { ink: "#0B0B0F", red: "#E10600" } as const;
 const LIFE_MS = 1000; // paint fully disappears this long after it is laid down
 // Speed gate (px/ms, smoothed): paint starts above START_SPEED and stops below STOP_SPEED.
@@ -150,33 +153,23 @@ export default function PaintTrail() {
       tx = bx = lx = x; ty = by = ly = y;
       active = true; broken = true;
     };
+    // paint only with a mouse on screens 768px and up; phones, tablets and small windows get no trail
+    const canPaint = matchMedia(PAINT_QUERY);
     const onPointer = (e: PointerEvent) => {
-      if (e.pointerType === "touch") return; // touch handled by touchmove (keeps firing while the page scrolls)
+      if (e.pointerType !== "mouse" || !canPaint.matches) { stop(); return; }
       if (!active) start(e.clientX, e.clientY);
       tx = e.clientX; ty = e.clientY;
-    };
-    const onTouchStart = (e: TouchEvent) => { const t = e.touches[0]; if (t) start(t.clientX, t.clientY); };
-    const onTouch = (e: TouchEvent) => {
-      const t = e.touches[0];
-      if (!t) return;
-      tx = t.clientX; ty = t.clientY;
     };
     const stop = () => { active = false; broken = true; };
     const onClear = () => surfaces.forEach((s) => { s.pts.length = 0; s.dirty = true; });
 
     raf = requestAnimationFrame(loop);
     addEventListener("pointermove", onPointer, { passive: true });
-    addEventListener("touchstart", onTouchStart, { passive: true });
-    addEventListener("touchmove", onTouch, { passive: true });
-    addEventListener("touchend", stop);
     document.documentElement.addEventListener("mouseleave", stop);
     addEventListener(CLEAR_EVENT, onClear);
     return () => {
       cancelAnimationFrame(raf);
       removeEventListener("pointermove", onPointer);
-      removeEventListener("touchstart", onTouchStart);
-      removeEventListener("touchmove", onTouch);
-      removeEventListener("touchend", stop);
       document.documentElement.removeEventListener("mouseleave", stop);
       removeEventListener(CLEAR_EVENT, onClear);
     };

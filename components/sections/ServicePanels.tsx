@@ -29,9 +29,9 @@ function Panel({ s, i }: { s: Service; i: number }) {
         className={`relative top-0 flex h-svh min-h-[560px] flex-col overflow-hidden px-4 pb-8 pt-20 md:px-8 motion-safe:sticky ${theme.bg}`}
       >
       <PaintSurface />
-        <div className="flex justify-between">
-          <MonoLabel>0{i + 1} / 0{services.length}</MonoLabel>
-          <MonoLabel>{s.meta}</MonoLabel>
+        <div className="flex justify-between gap-6">
+          <MonoLabel className="shrink-0">0{i + 1} / 0{services.length}</MonoLabel>
+          <MonoLabel className="text-right">{s.meta}</MonoLabel>
         </div>
         <div className="grid flex-1 items-center gap-6 md:grid-cols-[1.1fr_1fr]">
           <div className="order-2 md:order-1">

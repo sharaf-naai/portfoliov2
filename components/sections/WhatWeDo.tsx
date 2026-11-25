@@ -7,9 +7,9 @@ export default function WhatWeDo() {
   return (
     <section id="services" data-trail="red" data-nav="cream" className="bg-ink px-4 pb-16 pt-20 text-cream md:px-8 md:pb-24">
       <PaintSurface />
-      <div className="flex justify-between">
-        <MonoLabel>{whatWeDo.label}</MonoLabel>
-        <MonoLabel>{whatWeDo.meta}</MonoLabel>
+      <div className="flex justify-between gap-6">
+        <MonoLabel className="shrink-0">{whatWeDo.label}</MonoLabel>
+        <MonoLabel className="text-right">{whatWeDo.meta}</MonoLabel>
       </div>
       <div className="mt-16 flex flex-col gap-12 md:mt-28 md:flex-row md:items-end md:justify-between">
         <SplitLines

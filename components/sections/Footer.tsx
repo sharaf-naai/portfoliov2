@@ -16,7 +16,7 @@ export default function Footer() {
       <div className="mt-12 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="max-w-sm text-[15px] opacity-70">{footer.intro}</p>
-          <a href={`mailto:${footer.email}`} className="mt-4 inline-flex items-center gap-2 text-2xl underline-offset-8 hover:underline md:text-4xl">
+          <a href={`mailto:${footer.email}`} className="mt-4 inline-flex max-w-full items-center gap-2 text-[clamp(18px,5.4vw,36px)] underline-offset-8 [overflow-wrap:anywhere] hover:underline">
             {footer.email} <Arrow />
           </a>
         </div>
@@ -33,7 +33,7 @@ export default function Footer() {
         <button
           type="button"
           onClick={() => dispatchEvent(new Event(CLEAR_EVENT))}
-          className="rounded-full border border-cream/30 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors hover:bg-cream hover:text-ink"
+          className="hidden rounded-full border border-cream/30 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors hover:bg-cream hover:text-ink paint:inline-block"
         >
           {footer.clear}
         </button>

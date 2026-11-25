@@ -11,9 +11,9 @@ export default function SelectedWork() {
   return (
     <section id="work" data-trail="red" data-nav="ink" className="bg-cream px-4 pb-20 pt-20 text-ink md:px-8 md:pb-28">
       <PaintSurface />
-      <div className="flex justify-between">
-        <MonoLabel>{work.label}</MonoLabel>
-        <MonoLabel>{work.meta}</MonoLabel>
+      <div className="flex justify-between gap-6">
+        <MonoLabel className="shrink-0">{work.label}</MonoLabel>
+        <MonoLabel className="text-right">{work.meta}</MonoLabel>
       </div>
 
       <div className="mt-16 grid gap-12 md:mt-24 lg:grid-cols-[1fr_1.3fr_0.8fr] lg:gap-10">

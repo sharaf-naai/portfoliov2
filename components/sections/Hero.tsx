@@ -67,7 +67,7 @@ export default function Hero() {
       <PaintSurface />
       <div className="flex items-start justify-between gap-4" data-fade>
         <MonoLabel>{hero.label}</MonoLabel>
-        <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] opacity-60 md:text-[11px]">
+        <span className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] opacity-60 paint:flex md:text-[11px]">
           <svg viewBox="0 0 12 12" aria-hidden className="h-3 w-3">
             <path d="M2 1v9l2.6-2.4L6.4 11l1.6-.7-1.8-3.4H9.5z" fill="currentColor" />
           </svg>

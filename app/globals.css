@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* devices that get the paint trail (keep in sync with PAINT_QUERY in PaintTrail.tsx) */
+@custom-variant paint (@media (hover: hover) and (pointer: fine) and (min-width: 768px));
+
 @theme {
   --color-red: #e10600;
   --color-ink: #0b0b0f;

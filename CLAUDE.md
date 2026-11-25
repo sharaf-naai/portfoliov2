@@ -50,6 +50,8 @@ Use only these dependencies. Ask before adding anything else. Don't use paid GSA
   Links turn cream on hover/focus, or red when the nav is over a cream section (where cream would vanish)
 - Right: "Let's talk" pill with the ↗ circle
 - Color follows the section underneath (`data-nav`: ink on red/cream, cream on ink)
+- Below md: links and pill are replaced by a "Menu" button that opens a full-screen ink menu (big display links,
+  the pill at the bottom). Closes on link tap, Escape, or resizing to md+; page scroll is locked while open
 
 ### 1. Hero (red background, 100svh)
 - Top-left mono label: `WEB DEVELOPER · BASED IN MOROCCO`. Top-right hint: "Move your cursor. Make your mark."
@@ -116,7 +118,10 @@ right. On enter: the title slides up, the number scales in, the text fades up. N
 - **Color depends on the section under each point:** ink on red sections, red on cream and ink sections
   (`data-trail="ink" | "red"`)
 - Width scales with the viewport (36–110px). Paint tapers from the tail and is gone after `LIFE_MS` (1s)
-- Touch-drag paints too. Handle `devicePixelRatio` and resize
+- **Only with a mouse on screens ≥768px** (`PAINT_QUERY` in PaintTrail.tsx = the `paint:` Tailwind variant in
+  globals.css; keep them in sync). Phones, tablets and small windows get no trail, and the hero hint and the
+  "Clear canvas" button are hidden there (`hidden paint:flex`)
+- Handle `devicePixelRatio` and resize
 
 ### Scroll
 - Lenis smooth scroll, driven by `gsap.ticker`, with `ScrollTrigger.update` on Lenis scroll. In-page anchors use Lenis
@@ -144,5 +149,7 @@ my-info.md            source of the personal details
 - 60fps target: one `requestAnimationFrame` loop per canvas, refs instead of React state for per-frame values
 - Clean up every GSAP context, listener and RAF loop on unmount (`useGSAP`)
 - `prefers-reduced-motion`: no Lenis, no marquee motion, no intro/scroll animations, pinned scenes become static
-- Touch devices: touch-drag paints the trail, pinning is simplified for small screens
+- Responsive from 320px up: no horizontal overflow at any width. Corner label rows use `gap-6`, the left label
+  `shrink-0`, the right one `text-right`. Long text (the footer email) scales with `clamp()` and may wrap anywhere
+- Touch devices and small screens: no paint trail, pinning is simplified
 - Semantic HTML and visible focus states. Decorative canvases are `aria-hidden`
