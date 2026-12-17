@@ -5,7 +5,7 @@ import Pill, { Arrow } from "../ui/Pill";
 export default function ProcessStrip() {
   return (
     <section aria-label="Services overview">
-      <div data-trail="red" data-nav="ink" className="flex flex-wrap items-center justify-between gap-4 bg-cream px-4 py-4 text-ink md:px-8">
+      <div data-trail="accent" data-nav="ink" className="flex flex-wrap items-center justify-between gap-4 bg-cream px-4 py-4 text-ink md:px-8">
       <PaintSurface />
         <ul className="flex flex-wrap gap-2">
           {services.map((s, i) => (
@@ -21,7 +21,7 @@ export default function ProcessStrip() {
           {process.link.label} <Arrow />
         </a>
       </div>
-      <div data-trail="red" data-nav="cream" className="flex flex-wrap items-center justify-between gap-4 bg-ink px-4 py-5 text-cream md:px-8">
+      <div data-trail="accent" data-nav="cream" className="flex flex-wrap items-center justify-between gap-4 bg-ink px-4 py-5 text-cream md:px-8">
       <PaintSurface />
         <p className="font-mono text-[11px] uppercase tracking-[0.2em]">{process.band}</p>
         <Pill href={process.bandCta.href}>{process.bandCta.label}</Pill>

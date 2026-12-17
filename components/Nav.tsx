@@ -10,7 +10,7 @@ import Pill from "./ui/Pill";
 export default function Nav() {
   const [tone, setTone] = useState<"ink" | "cream">("ink");
   const [active, setActive] = useState("");
-  const [onCream, setOnCream] = useState(false);
+  const [onAccent, setOnAccent] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -32,12 +32,14 @@ export default function Nav() {
     const update = () => {
       const under = document.elementsFromPoint(innerWidth / 2, 30).map((el) => el.closest<HTMLElement>("[data-nav]")).find(Boolean);
       setTone(under?.dataset.nav === "cream" ? "cream" : "ink");
-      // cream backgrounds are the only ones with ink nav text and red paint; a cream hover would vanish there
-      setOnCream(under?.dataset.nav === "ink" && under.dataset.trail === "red");
-      let current = "";
+      // accent sections are the only ones with ink paint; an accent hover would vanish there, so they hover ink
+      setOnAccent(under?.dataset.trail === "ink");
+      // active = the section whose top passed mid-screen most recently (nearest above it);
+      // by position, not by link order, since the links aren't in page order (Work comes last on the page)
+      let current = "", best = -Infinity;
       for (const { href } of nav.links) {
-        const el = document.querySelector(href);
-        if (el && el.getBoundingClientRect().top < innerHeight / 2) current = href;
+        const top = document.querySelector(href)?.getBoundingClientRect().top;
+        if (top !== undefined && top < innerHeight / 2 && top > best) { best = top; current = href; }
       }
       setActive(current);
     };
@@ -48,8 +50,8 @@ export default function Nav() {
 
   // the open menu is an ink overlay, so the bar reads as if it sat on an ink section
   const cream = open || tone === "cream";
-  // same rule as section links: cream on red sections, red on cream and ink ones
-  const hover = cream || onCream ? "hover:text-red focus-visible:text-red" : "hover:text-cream focus-visible:text-cream";
+  // same rule as section links: ink on accent sections, accent on cream and ink ones (the open menu is ink)
+  const hover = onAccent && !open ? "hover:text-ink focus-visible:text-ink" : "hover:text-accent focus-visible:text-accent";
 
   return (
     <header
@@ -104,7 +106,7 @@ export default function Nav() {
                   href={href}
                   onClick={() => setOpen(false)}
                   aria-current={active === href ? "true" : undefined}
-                  className="flex items-baseline justify-between py-4 font-display text-[clamp(40px,12vw,64px)] leading-none tracking-[-0.04em] transition-colors hover:text-red focus-visible:text-red"
+                  className="flex items-baseline justify-between py-4 font-display text-[clamp(40px,12vw,64px)] leading-none tracking-[-0.04em] transition-colors hover:text-accent focus-visible:text-accent"
                 >
                   {label}
                   <span className="font-mono text-[10px] tracking-[0.2em] opacity-50">0{i + 1}</span>

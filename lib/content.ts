@@ -68,14 +68,14 @@ export type Service = {
   description: string;
   tags: string[];
   meta: string;
-  bg: "cream" | "red" | "ink";
+  bg: "cream" | "accent" | "ink";
 };
 
 export const services: Service[] = [
   {
     id: "design",
-    title: "Design",
-    description: "Art direction, interface and motion design. Interfaces that look sharp on day one and still hold up in year three.",
+    title: "Web Design",
+    description: "I turn your brand into page layouts, typography and motion, then build a clickable prototype so you can try the design before development.",
     tags: ["UI", "UX", "Motion", "Design systems"],
     meta: "Figma · Prototypes",
     bg: "cream",
@@ -83,23 +83,23 @@ export const services: Service[] = [
   {
     id: "development",
     title: "Development",
-    description: "Hand-built front ends on modern web standards. Fast, accessible, and easy to edit.",
+    description: "I build fast, accessible websites with Next.js and connect a content editor so you can update pages yourself.",
     tags: ["Next.js", "GSAP", "CMS", "A11y"],
     meta: "Code · Performance",
-    bg: "red",
+    bg: "accent",
   },
   {
     id: "mobile",
-    title: "Mobile",
-    description: "Responsive by default, touch-first where it counts. Every interaction tuned for small screens.",
+    title: "Mobile Experience",
+    description: "I adapt navigation, forms and interactions for smaller screens, then test how they feel on touch devices.",
     tags: ["Responsive", "Touch", "PWA", "Perf"],
     meta: "Thumbs · Gestures",
     bg: "ink",
   },
   {
     id: "launch",
-    title: "Launch",
-    description: "Hosting, analytics, search groundwork and a real launch checklist. Nothing breaks on day one.",
+    title: "Launch & Support",
+    description: "I set up hosting, search metadata and analytics, check the site before launch and help you make updates after it goes live.",
     tags: ["Hosting", "Analytics", "SEO", "QA"],
     meta: "Ship · Measure",
     bg: "cream",
@@ -147,12 +147,20 @@ export const work = {
   heading: "Selected *work*",
   intro: "A handful of things I've built recently. Made to be remembered, not just visited.",
   projects: [
-    { title: "Orchard Ceramics", category: "E-commerce", year: "2025" },
-    { title: "Northline Studio", category: "Portfolio", year: "2025" },
-    { title: "Paloma Records", category: "Music label", year: "2024" },
-    { title: "Field & Forge", category: "Brand site", year: "2024" },
-    { title: "Atlas Mobility", category: "Product launch", year: "2023" },
-    { title: "Hearth Coffee", category: "E-commerce", year: "2022" },
+    {
+      title: "Jouci",
+      purpose: "Landing page for a cold-pressed juice brand",
+      category: "Brand site",
+      year: "2026",
+      image: "/work/juice.webp",
+    },
+    {
+      title: "Thornfield Woods",
+      purpose: "Sales site for homes in a pine forest",
+      category: "Real estate",
+      year: "2026",
+      image: "/work/houses.webp",
+    },
   ],
 };
 

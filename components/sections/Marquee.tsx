@@ -38,7 +38,7 @@ export default function Marquee() {
 
   const words = [...marquee, ...marquee];
   return (
-    <section ref={root} data-trail="red" data-nav="cream" aria-label="What I work on" className="overflow-hidden bg-ink py-10 text-cream md:py-14">
+    <section ref={root} data-trail="accent" data-nav="cream" aria-label="What I work on" className="overflow-hidden bg-ink py-10 text-cream md:py-14">
       <PaintSurface />
       <div ref={track} className="flex w-max items-center will-change-transform" aria-hidden>
         {words.map((w, i) => (
@@ -46,7 +46,7 @@ export default function Marquee() {
             <span className={`whitespace-nowrap px-6 font-display text-[clamp(56px,11vw,180px)] leading-[0.9] tracking-[-0.04em] md:px-10 ${i % 2 ? "text-outline" : ""}`}>
               {w}
             </span>
-            <span className="h-3 w-3 shrink-0 rounded-full bg-red md:h-4 md:w-4" />
+            <span className="h-3 w-3 shrink-0 rounded-full bg-accent md:h-4 md:w-4" />
           </span>
         ))}
       </div>

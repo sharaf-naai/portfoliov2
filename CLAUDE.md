@@ -21,10 +21,11 @@ Use only these dependencies. Ask before adding anything else. Don't use paid GSA
 
 ## Design system
 ### Colors (only these three plus opacity variants)
-- `--red: #E10600`: accent, paint trail, giant numbers, red sections
+- `--accent: #3B5BDB` (cobalt, Tailwind `accent`): accent, paint trail, giant numbers, accent sections.
+  Accent sections use **cream text** with ink as their highlight color (ink text on cobalt is too low-contrast)
 - `--ink: #0B0B0F`: text, dark sections
 - `--cream: #EFEBE3`: light sections. This is the site's "white": use it wherever white is asked for
-- Scrollbar: red thumb on an ink track (`app/globals.css`)
+- Scrollbar: accent thumb on an ink track (`app/globals.css`)
 
 ### Type
 - **Display:** Archivo Black. Huge, `leading-[0.85]`, tracking around `-0.04em`
@@ -38,8 +39,8 @@ Use only these dependencies. Ask before adding anything else. Don't use paid GSA
 - Every section has tiny mono labels in its corners: top-left `01 / ABOUT`, top-right a meta label,
   and sometimes a page counter like `02 / 04`
 - Pill buttons: cream background, ink text, and a small round ink circle holding an ↗ arrow
-- Link hover = the brand color that is neither the section's background nor its text: cream on red sections,
-  red on cream and ink sections (one base-layer rule in `globals.css`; links with their own hover utilities keep them)
+- Link hover = the brand color that is neither the section's background nor its text: ink on accent sections,
+  accent on cream and ink sections (one base-layer rule in `globals.css`; links with their own hover utilities keep them)
 - Thin 1px hairline dividers at 10–15% opacity
 - Lots of empty space. Type does the work, not decoration
 
@@ -48,15 +49,15 @@ Use only these dependencies. Ask before adding anything else. Don't use paid GSA
 ### 0. Nav (fixed, transparent)
 - Left: `SHARAF N.` logo in Orbitron Black (`font-logo`), uppercase, small, slightly wide tracking
 - Center: Work · Services · Process · Contact. The active link has a small dot before it.
-  Links turn cream on hover/focus, or red when the nav is over a cream section (where cream would vanish)
+  Links turn accent on hover/focus, or ink when the nav is over an accent section (where accent would vanish)
 - Right: "Let's talk" pill with the ↗ circle
-- Color follows the section underneath (`data-nav`: ink on red/cream, cream on ink)
+- Color follows the section underneath (`data-nav`: ink on cream, cream on accent/ink)
 - Below md: links and pill are replaced by a "Menu" button that opens a full-screen ink menu (big display links,
   the pill at the bottom). Closes on link tap, Escape, or resizing to md+; page scroll is locked while open
 
-### 1. Hero (red background, 100svh)
+### 1. Hero (accent background, cream text, 100svh)
 - Top-left mono label: `WEB DEVELOPER · BASED IN MOROCCO`. Top-right hint: "Move your cursor. Make your mark."
-- A big hand-signed **"Sharaf Naai"** in the signature font, ink. It is sized and centered by its real ink
+- A big hand-signed **"Sharaf Naai"** in the signature font, cream. It is sized and centered by its real ink
   bounds (canvas `measureText`), as wide as the hero and at most ~68% of the viewport tall, and floats over the
   middle of the hero without pushing the layout. It refits on resize and when fonts load
 - Intro: the signature is wiped in left to right like it is being signed (clip-path), then the rest fades up
@@ -64,7 +65,7 @@ Use only these dependencies. Ask before adding anything else. Don't use paid GSA
 - Bottom-right: first-person intro + "Get in touch" pill + "View my work ↗". Far bottom-right: "Scroll to discover ↓"
 
 ### 2. Marquee band (ink background)
-- Infinite marquee of huge words, alternating solid cream and outlined, red dot separators
+- Infinite marquee of huge words, alternating solid cream and outlined, accent dot separators
 - Scroll velocity speeds it up and skews it slightly
 
 ### 3. About: "live design" scroll scene (cream, pinned)
@@ -79,10 +80,10 @@ Four full-screen panels; each new one slides up over the previous one.
 
 | # | Title | Background | Number color |
 |---|-------|-----------|--------------|
-| 01 | Design | cream | red |
-| 02 | Development | red | cream |
-| 03 | Mobile | ink | red |
-| 04 | Launch | cream | red |
+| 01 | Design | cream | accent |
+| 02 | Development | accent | ink |
+| 03 | Mobile | ink | accent |
+| 04 | Launch | cream | accent |
 
 Each panel: page counter + meta label, giant title, 2-line description, mono tags, and a giant number on the
 right. On enter: the title slides up, the number scales in, the text fades up. No 3D objects.
@@ -91,7 +92,7 @@ right. On enter: the title slides up, the number scales in, the text fades up. N
 - A cream row of 4 service tabs with "View process ↗" (goes to `#process`)
 - An ink band: "ONE PERSON FROM THE FIRST CALL TO LAUNCH DAY" and a "Book a call" pill
 
-### 7. Process (red, `#process`)
+### 7. Process (accent, cream text, `#process`)
 - Corner labels `03 / PROCESS` and "4 steps · first call to launch"
 - Giant "How I *work*" (accent in cream) + a short intro
 - Four steps in columns (Discover, Design, Build, Launch): big cream number, title, description, mono duration
@@ -99,7 +100,7 @@ right. On enter: the title slides up, the number scales in, the text fades up. N
 
 ### 8. Selected work (cream, `#work`)
 - Corner labels `04 / PROJECTS` and "Recent projects"
-- Giant "Selected *work*" + intro, a numbered project list, and a red preview card that swaps on hover
+- Giant "Selected *work*" + intro, a numbered project list, and an accent preview card that swaps on hover
 - The projects are still placeholders: replace them with real ones
 
 ### 9. Footer / CTA (ink, `#contact`)
@@ -116,9 +117,11 @@ right. On enter: the title slides up, the number scales in, the text fades up. N
   with quadratic curves through their midpoints, with round caps
 - **Speed gate:** paint only while the pointer moves fast. Smoothed speed above `START_SPEED` (0.45 px/ms) starts a
   stroke, below `STOP_SPEED` (0.2 px/ms) ends it. Slow drifting never paints, which removes the trembling brush tip
-- **Color depends on the section under each point:** ink on red sections, red on cream and ink sections
-  (`data-trail="ink" | "red"`)
-- Width scales with the viewport (36–110px). Paint tapers from the tail and is gone after `LIFE_MS` (1s)
+- **Color depends on the section under each point:** ink on accent sections, accent on cream and ink sections
+  (`data-trail="ink" | "accent"`)
+- Width scales with the viewport (36–110px). Paint tapers from the tail and is gone after `LIFE_MS` (1s).
+  The head tapers too: thin at the newest point, full width `HEAD_MS` (90ms) of paint behind it, so no full-width
+  round blob trails the pointer. Width is blended along each curve (drawn in short pieces), so tapers don't bead
 - **Only with a mouse on screens ≥768px** (`PAINT_QUERY` in PaintTrail.tsx = the `paint:` Tailwind variant in
   globals.css; keep them in sync). Phones, tablets and small windows get no trail, and the hero hint and the
   "Clear canvas" button are hidden there (`hidden paint:flex`)

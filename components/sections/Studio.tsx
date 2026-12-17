@@ -22,13 +22,13 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   );
 }
 
-function CursorTag({ label, tone, className }: { label: string; tone: "red" | "ink"; className: string }) {
+function CursorTag({ label, tone, className }: { label: string; tone: "accent" | "ink"; className: string }) {
   return (
     <div data-tag className={`pointer-events-none absolute flex items-start gap-1 ${className}`} aria-hidden>
-      <svg viewBox="0 0 12 12" className={`h-3.5 w-3.5 ${tone === "red" ? "text-red" : "text-ink"}`}>
+      <svg viewBox="0 0 12 12" className={`h-3.5 w-3.5 ${tone === "accent" ? "text-accent" : "text-ink"}`}>
         <path d="M1 1l10 4-4.2 1.6L5 11z" fill="currentColor" />
       </svg>
-      <span className={`mt-2 rounded-full px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-cream ${tone === "red" ? "bg-red" : "bg-ink"}`}>
+      <span className={`mt-2 rounded-full px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-cream ${tone === "accent" ? "bg-accent" : "bg-ink"}`}>
         {label}
       </span>
     </div>
@@ -103,7 +103,7 @@ export default function Studio() {
     <section
       ref={root}
       id="studio"
-      data-trail="red"
+      data-trail="accent"
       data-nav="ink"
       aria-label="Studio"
       className="relative bg-cream text-ink md:motion-safe:h-[300vh]"
@@ -114,7 +114,7 @@ export default function Studio() {
           <MonoLabel>{studio.label}</MonoLabel>
           <span className="flex items-center gap-2 rounded-full border border-ink/15 px-3 py-1">
             <span className="flex gap-1" aria-hidden>
-              <span className="h-1.5 w-1.5 rounded-full bg-red" />
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
               <span className="h-1.5 w-1.5 rounded-full bg-ink" />
               <span className="h-1.5 w-1.5 rounded-full bg-ink/30" />
             </span>
@@ -125,15 +125,15 @@ export default function Studio() {
         <div className="grid flex-1 items-center gap-10 py-10 md:grid-cols-[1fr_260px] lg:grid-cols-[1fr_300px]">
           {/* artboard */}
           <div className="relative">
-            <div className="relative inline-block max-w-full outline outline-1 outline-red/60">
+            <div className="relative inline-block max-w-full outline outline-1 outline-accent/60">
               {(["-left-1 -top-1", "-right-1 -top-1", "-bottom-1 -left-1", "-bottom-1 -right-1"] as const).map((pos) => (
-                <span key={pos} aria-hidden className={`absolute h-2 w-2 border border-red bg-cream ${pos}`} />
+                <span key={pos} aria-hidden className={`absolute h-2 w-2 border border-accent bg-cream ${pos}`} />
               ))}
               <h2 data-s="text" className="p-3 font-sans">
                 <span className="block">{studio.start}</span>
                 <span data-s="line2" className="block">
                   {studio.end.split("*")[0]}
-                  <em className="font-serif font-normal text-red">{studio.end.split("*")[1]}</em>
+                  <em className="font-serif font-normal text-accent">{studio.end.split("*")[1]}</em>
                 </span>
               </h2>
             </div>
@@ -142,7 +142,7 @@ export default function Studio() {
               <div className="h-2.5 w-44 rounded-full bg-ink/10" />
               <span className="mt-3 inline-block rounded-full border border-ink/40 px-4 py-1.5 text-sm">{studio.learnMore}</span>
             </div>
-            <CursorTag label={studio.collaborators[0]} tone="red" className="-top-10 left-[55%]" />
+            <CursorTag label={studio.collaborators[0]} tone="accent" className="-top-10 left-[55%]" />
             <CursorTag label={studio.collaborators[1]} tone="ink" className="-bottom-6 left-[20%]" />
           </div>
 
@@ -167,7 +167,7 @@ export default function Studio() {
               <span
                 data-s="toggle"
                 data-on="false"
-                className="relative h-4 w-7 rounded-full bg-ink/20 transition-colors data-[on=true]:bg-red [&[data-on=true]>span]:translate-x-3"
+                className="relative h-4 w-7 rounded-full bg-ink/20 transition-colors data-[on=true]:bg-accent [&[data-on=true]>span]:translate-x-3"
               >
                 <span className="absolute left-0.5 top-0.5 h-3 w-3 rounded-full bg-cream transition-transform" />
               </span>

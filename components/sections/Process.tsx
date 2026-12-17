@@ -32,7 +32,7 @@ export default function Process() {
   }, { scope: root });
 
   return (
-    <section ref={root} id="process" data-trail="ink" data-nav="ink" className="bg-red px-4 pb-20 pt-20 text-ink md:px-8 md:pb-28">
+    <section ref={root} id="process" data-trail="ink" data-nav="cream" className="bg-accent px-4 pb-20 pt-20 text-cream md:px-8 md:pb-28">
       <PaintSurface />
       <div className="flex justify-between gap-6">
         <MonoLabel className="shrink-0">{processSteps.label}</MonoLabel>
@@ -43,18 +43,18 @@ export default function Process() {
         <SplitLines
           text={processSteps.heading}
           className="font-display text-[clamp(56px,10vw,180px)] leading-[0.85] tracking-[-0.04em]"
-          accentClassName="font-serif italic font-normal tracking-normal text-cream"
+          accentClassName="font-serif italic font-normal tracking-normal text-ink"
         />
         <p className="max-w-xs text-[15px] leading-relaxed opacity-80">{processSteps.intro}</p>
       </div>
 
       <div data-steps className="relative mt-16 md:mt-24">
-        <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-ink/20" />
-        <div aria-hidden data-line className="absolute inset-x-0 top-0 h-0.5 origin-left bg-cream" />
+        <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-cream/20" />
+        <div aria-hidden data-line className="absolute inset-x-0 top-0 h-0.5 origin-left bg-ink" />
         <ol className="grid gap-12 pt-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {processSteps.steps.map((s, i) => (
             <li key={s.title} data-step className="flex flex-col">
-              <span aria-hidden className="font-display text-[clamp(64px,7vw,120px)] leading-[0.85] tracking-[-0.04em] text-cream">
+              <span aria-hidden className="font-display text-[clamp(64px,7vw,120px)] leading-[0.85] tracking-[-0.04em] text-ink">
                 0{i + 1}
               </span>
               <h3 className="mt-6 font-display text-3xl tracking-[-0.03em]">{s.title}</h3>

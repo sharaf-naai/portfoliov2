@@ -6,12 +6,12 @@ import SplitLines from "../ui/SplitLines";
 
 export default function Footer() {
   return (
-    <footer id="contact" data-trail="red" data-nav="cream" className="bg-ink px-4 pb-8 pt-28 text-cream md:px-8">
+    <footer id="contact" data-trail="accent" data-nav="cream" className="bg-ink px-4 pb-8 pt-28 text-cream md:px-8">
       <PaintSurface />
       <SplitLines
         text={footer.heading}
         className="font-display text-[clamp(72px,17vw,300px)] leading-[0.85] tracking-[-0.04em]"
-        accentClassName="font-serif italic font-normal tracking-normal text-red"
+        accentClassName="font-serif italic font-normal tracking-normal text-accent"
       />
       <div className="mt-12 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
         <div>

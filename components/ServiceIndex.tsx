@@ -1,0 +1,37 @@
+"use client";
+
+import { services } from "@/lib/content";
+
+const number = (index: number) => String(index).padStart(2, "0");
+
+export default function ServiceIndex() {
+  return (
+    <section id="services">
+      <div className="index-heading">
+        <h2>What I <em>do</em></h2>
+        <span aria-hidden="true">01 — {number(services.length)}</span>
+      </div>
+      {services.map((service, index) => (
+        <details className="offering" key={service.id} name="services">
+          <summary onPointerMove={event => {
+            if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            const row = event.currentTarget;
+            const bounds = row.getBoundingClientRect();
+            row.style.setProperty("--spot-x", (event.clientX - bounds.left) + "px");
+            row.style.setProperty("--spot-y", (event.clientY - bounds.top) + "px");
+          }}>
+            <span className="ordinal" aria-hidden="true">{number(index + 1)}</span>
+            <span className="offering-title">{service.title}</span>
+            <svg className="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.35">
+              <path d="M4 20 20 4M4 4h16v16" />
+            </svg>
+          </summary>
+          <div className="offering-copy">
+            <p>{service.description}</p>
+            <p className="meta">{service.tags.join("  /  ")}</p>
+          </div>
+        </details>
+      ))}
+    </section>
+  );
+}

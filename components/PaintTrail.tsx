@@ -6,8 +6,12 @@ export const CLEAR_EVENT = "paint:clear";
 // keep in sync with the `paint:` variant in globals.css
 export const PAINT_QUERY = "(hover: hover) and (pointer: fine) and (min-width: 768px)";
 
-const COLORS = { ink: "#0B0B0F", red: "#E10600" } as const;
+const COLORS = { ink: "#0B0B0F", accent: "#3B5BDB" } as const;
 const LIFE_MS = 1000; // paint fully disappears this long after it is laid down
+// the front of each stroke swells from a thin tip to full width over this much paint time, so no full-width
+// round blob trails the pointer; measured from the stroke's newest point, so a finished stroke keeps a thin tip
+const HEAD_MS = 90;
+const TIP = 0.1; // width at the very tip, as a fraction of full width
 // Speed gate (px/ms, smoothed): paint starts above START_SPEED and stops below STOP_SPEED.
 // Slow drifting never paints (that is where the brush tip trembled); the gap between the two avoids flicker.
 const START_SPEED = 0.45;
@@ -35,7 +39,7 @@ export function PaintSurface() {
       canvas,
       ctx: canvas.getContext("2d")!,
       pts: [],
-      color: el.dataset.trail === "ink" ? COLORS.ink : COLORS.red,
+      color: el.dataset.trail === "ink" ? COLORS.ink : COLORS.accent,
       dirty: false,
     };
     const ro = new ResizeObserver(() => {
@@ -77,8 +81,14 @@ function draw(s: Surface, now: number, lw: number) {
   s.dirty = pts.length > 0;
   ctx.lineCap = "round";
   ctx.strokeStyle = ctx.fillStyle = s.color;
-  // older paint is thinner, so every stroke tapers away from its tail
-  const width = (t: number) => lw * Math.max(0, 1 - (now - t) / LIFE_MS);
+  // newest time of the stroke each point belongs to (strokes start at points with s set)
+  const head: number[] = new Array(pts.length);
+  for (let i = pts.length - 1; i >= 0; i--) head[i] = i === pts.length - 1 || pts[i + 1].s ? pts[i].t : head[i + 1];
+  // tapers at both ends: thin at the head (newest), full width just behind it, thinner with age toward the tail
+  const width = (i: number) => {
+    const t = pts[i].t;
+    return lw * Math.min(1, TIP + (head[i] - t) / HEAD_MS) * Math.max(0, 1 - (now - t) / LIFE_MS);
+  };
 
   for (let i = 0; i < pts.length; i++) {
     const p = pts[i], next = pts[i + 1];
@@ -86,18 +96,30 @@ function draw(s: Surface, now: number, lw: number) {
     if (p.s) {
       if (endsHere) {
         ctx.beginPath();
-        ctx.arc(p.x, p.y, width(p.t) / 2, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, width(i) / 2, 0, Math.PI * 2);
         ctx.fill();
       }
       continue;
     }
     // quadratic through midpoints: from mid(prev2, prev) via prev to mid(prev, p)
     const a = pts[i - 1], b = pts[i - 2];
-    ctx.beginPath();
-    ctx.moveTo(a.s ? a.x : (b.x + a.x) / 2, a.s ? a.y : (b.y + a.y) / 2);
-    ctx.quadraticCurveTo(a.x, a.y, endsHere ? p.x : (a.x + p.x) / 2, endsHere ? p.y : (a.y + p.y) / 2);
-    ctx.lineWidth = width(a.t);
-    ctx.stroke();
+    const x0 = a.s ? a.x : (b.x + a.x) / 2, y0 = a.s ? a.y : (b.y + a.y) / 2;
+    const x2 = endsHere ? p.x : (a.x + p.x) / 2, y2 = endsHere ? p.y : (a.y + p.y) / 2;
+    // the width changes along the curve (fast at the head), so draw it in short pieces with blended widths;
+    // one width per segment shows as beads where neighbouring segments differ
+    const w0 = width(i - 1), w1 = width(i);
+    const n = Math.min(32, Math.max(1, Math.ceil(Math.abs(w1 - w0) / 1.5), Math.ceil(Math.hypot(x2 - x0, y2 - y0) / 6)));
+    let qx = x0, qy = y0;
+    for (let k = 1; k <= n; k++) {
+      const u = k / n, v = 1 - u;
+      const rx = v * v * x0 + 2 * v * u * a.x + u * u * x2, ry = v * v * y0 + 2 * v * u * a.y + u * u * y2;
+      ctx.beginPath();
+      ctx.moveTo(qx, qy);
+      ctx.lineTo(rx, ry);
+      ctx.lineWidth = w0 + (w1 - w0) * (k - 0.5) / n;
+      ctx.stroke();
+      qx = rx; qy = ry;
+    }
   }
 }
 

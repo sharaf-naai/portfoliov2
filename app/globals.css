@@ -4,7 +4,7 @@
 @custom-variant paint (@media (hover: hover) and (pointer: fine) and (min-width: 768px));
 
 @theme {
-  --color-red: #e10600;
+  --color-accent: #3b5bdb;
   --color-ink: #0b0b0f;
   --color-cream: #efebe3;
   --font-display: var(--font-archivo), "Arial Black", sans-serif;
@@ -16,7 +16,7 @@
 }
 
 :root {
-  --red: #e10600;
+  --accent: #3b5bdb;
   --ink: #0b0b0f;
   --cream: #efebe3;
 }
@@ -48,18 +48,18 @@ body {
   :where([data-trail]) > :where(:not([data-paint])) { position: relative; }
 }
 
-/* Scrollbar: red thumb on an ink track (standard props for Firefox/Chrome, ::-webkit-* for Safari) */
-html { scrollbar-color: var(--red) var(--ink); }
+/* Scrollbar: accent (cobalt) thumb on an ink track (standard props for Firefox/Chrome, ::-webkit-* for Safari) */
+html { scrollbar-color: var(--accent) var(--ink); }
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: var(--ink); }
-::-webkit-scrollbar-thumb { background: var(--red); border-radius: 999px; border: 2px solid var(--ink); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 999px; border: 2px solid var(--ink); }
 ::-webkit-scrollbar-thumb:hover { background: var(--cream); }
 
 /* Link hover = the one brand color that is neither the section's background nor its text:
-   cream on red sections (ink paint), red on cream and ink sections (red paint).
+   ink on accent sections (ink paint, cream text), accent on cream and ink sections (accent paint).
    In the base layer so links with their own hover utilities (pills, service tabs) keep theirs. */
 @layer base {
   :where([data-trail]) a { transition: color 0.2s, opacity 0.2s; }
-  [data-trail="ink"] a:is(:hover, :focus-visible) { color: var(--cream); }
-  [data-trail="red"] a:is(:hover, :focus-visible) { color: var(--red); }
+  [data-trail="ink"] a:is(:hover, :focus-visible) { color: var(--ink); }
+  [data-trail="accent"] a:is(:hover, :focus-visible) { color: var(--accent); }
 }

@@ -10,9 +10,9 @@ import MonoLabel from "../ui/MonoLabel";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const THEME = {
-  cream: { bg: "bg-cream text-ink", num: "text-red", trail: "red", nav: "ink" },
-  red: { bg: "bg-red text-ink", num: "text-cream", trail: "ink", nav: "ink" },
-  ink: { bg: "bg-ink text-cream", num: "text-red", trail: "red", nav: "cream" },
+  cream: { bg: "bg-cream text-ink", num: "text-accent", trail: "accent", nav: "ink" },
+  accent: { bg: "bg-accent text-cream", num: "text-ink", trail: "ink", nav: "cream" },
+  ink: { bg: "bg-ink text-cream", num: "text-accent", trail: "accent", nav: "cream" },
 } as const;
 
 function Panel({ s, i }: { s: Service; i: number }) {

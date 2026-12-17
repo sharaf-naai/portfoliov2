@@ -61,8 +61,8 @@ export default function Hero() {
       ref={root}
       id="top"
       data-trail="ink"
-      data-nav="ink"
-      className="relative flex h-svh min-h-[620px] flex-col justify-between overflow-hidden bg-red px-4 pb-6 pt-20 text-ink md:px-8 md:pb-8"
+      data-nav="cream"
+      className="relative flex h-svh min-h-[620px] flex-col justify-between overflow-hidden bg-accent px-4 pb-6 pt-20 text-cream md:px-8 md:pb-8"
     >
       <PaintSurface />
       <div className="flex items-start justify-between gap-4" data-fade>
@@ -81,7 +81,7 @@ export default function Hero() {
 
       <div className="grid gap-8 md:grid-cols-2 md:items-end">
         <div>
-          <p className="text-[clamp(28px,3.6vw,56px)] leading-[0.95] text-cream" data-fade>
+          <p className="text-[clamp(28px,3.6vw,56px)] leading-[0.95] text-ink" data-fade>
             <span className="block font-display tracking-[-0.04em]">{hero.line1}</span>
             <span className="block font-serif italic">{hero.line2}</span>
           </p>
