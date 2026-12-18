@@ -12,7 +12,7 @@ export default function SectionReveal() {
     const hero = document.querySelector<HTMLElement>("header#home");
     if (hero) {
       gsap.timeline({ delay: 0.15, defaults: { ease: "power3.out" } })
-        .from(hero.querySelectorAll(".portrait, .brand, h1"), {
+        .from(hero.querySelectorAll(".portrait, .brand, .wordmark"), {
           y: (index) => index === 2 ? 0 : 28,
           scale: (index) => index === 0 ? 1.06 : 1,
           autoAlpha: 0,

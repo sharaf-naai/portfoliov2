@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
+import { languages, pages } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: "https://sharafnaai.dev", changeFrequency: "monthly", priority: 1 }];
+  return Object.values(pages).map(url => ({ url, alternates: { languages } }));
 }
