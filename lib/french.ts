@@ -1,12 +1,12 @@
 import { processSteps, services, work } from "./content";
 
 const projects = {
-  "Studio Vale": ["Portfolio photo avec lien de réservation", "Portrait en couverture du site de Studio Vale avec un lien pour réserver une séance"],
+  "Studio Vale": ["Portfolio de photographe de mode", "Portrait en couverture du site de Studio Vale avec un lien pour réserver une séance"],
   "Thornfield Woods": ["Site immobilier pour la vente de maisons en forêt", "Présentation des maisons à vendre dans la pinède de Thornfield Woods"],
   ClientOS: ["CRM pour le suivi des prospects, des clients et des rendez-vous", "Tableau de bord ClientOS avec prospects, clients et prochains rendez-vous"],
-  Vesper: ["Site vitrine de mobilier", "Canapé crème dans un salon au crépuscule sur la page d’accueil de Vesper"],
-  Jouci: ["Page de présentation de jus pressés à froid", "Page de présentation des jus pressés à froid de Jouci"],
-  MindCare: ["Réservation et gestion de consultations de santé mentale", "Interface de réservation et de gestion des consultations de santé mentale"],
+  Vesper: ["Boutique de mobilier avec panier", "Canapé crème dans un salon au crépuscule sur la page d’accueil de Vesper"],
+  Jouci: ["Site animé pour une marque de jus", "Page de présentation des jus pressés à froid de Jouci"],
+  MindCare: ["Prototype de réservation en santé mentale", "Interface de réservation et de gestion des consultations de santé mentale"],
 } satisfies Record<string, [string, string]>;
 
 export const frenchProjects = work.projects.map(project => {

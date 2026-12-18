@@ -5,11 +5,12 @@ import SectionReveal from "@/components/SectionReveal";
 import { footer, me, processSteps, services, work } from "@/lib/content";
 
 import { frenchProjects, frenchSteps, frenchServices } from "@/lib/french";
-import { origin, pages, portrait } from "@/lib/seo";
+import { StructuredData } from "./StructuredData";
+import { origin, pages, personId, portrait, servicePaths } from "@/lib/seo";
 
 type Props = { fr: boolean };
 
-function Arrow() {
+export function Arrow() {
   return (
     <svg className="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
       <path d="M4 20 20 4M4 4h16v16" />
@@ -17,7 +18,7 @@ function Arrow() {
   );
 }
 
-function Mark() {
+export function Mark() {
   return (
     <svg className="mark" role="img" aria-label="sharaf" viewBox="0 0 222 84" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M52 31C85 6 66 9 36 25S10 43 31 42C100 38 8 74 5 65C3 57 82 39 107 12C127 -10 71 27 52 57C78 32 69 48 69 50S78 48 88 40"/>
@@ -32,7 +33,7 @@ function Hero({ fr }: Props) {
   return (
     <header id="home">
       <div className="portrait">
-        <Image fill unoptimized preload src={portrait} alt={me.signature} />
+        <Image fill unoptimized loading="eager" fetchPriority="high" src={portrait} alt={me.signature} />
       </div>
       <a className="brand" href="#home" aria-label={fr ? "Sharaf — Accueil" : "Sharaf — Home"}><Mark /></a>
       <HeroMenu fr={fr} />
@@ -82,12 +83,17 @@ function Projects({ fr }: Props) {
       <div className="gallery">
         {(fr ? frenchProjects : work.projects).map(project => (
           <figure className="project" key={project.title}>
-            <a className="screen" href={project.href} target="_blank" rel="noreferrer" aria-label={`${fr ? "Voir le site" : "Visit site"} — ${project.title}`}>
+            <a className="screen" aria-label={`${fr ? "Voir le projet" : "View project"} — ${project.title}`} href={`${fr ? "/fr/projets" : "/projects"}/${project.slug}`}>
               <Image fill unoptimized src={project.image} alt={project.purpose} />
-              <span className="screen-visit">{fr ? "Voir le site" : "Visit site"} <Arrow /></span>
+              <span className="screen-visit">{fr ? "Voir le projet" : "View project"} <Arrow /></span>
             </a>
             <figcaption>
-              <span className="caption">{project.title}</span>
+              <span className="caption">
+                {project.title}
+                <a className="demo-link label" href={project.href} target="_blank" rel="noreferrer" aria-label={`${fr ? "Démo" : "Demo"} — ${project.title}`}>
+                  {fr ? "Démo" : "Demo"} <Arrow />
+                </a>
+              </span>
               <span className="meta">{project.category}</span>
             </figcaption>
           </figure>
@@ -136,30 +142,34 @@ function Contact({ fr }: Props) {
 
 export default function Portfolio({ lang }: { lang: keyof typeof pages }) {
   const fr = lang === "fr";
+  const offerings = fr ? frenchServices : services;
   const profile = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     url: pages[lang],
     inLanguage: lang,
+    isPartOf: { "@type": "WebSite", "@id": pages.en + "#website", url: pages.en, name: me.signature },
     mainEntity: {
       "@type": "Person",
-      "@id": pages.en + "#sharaf-naai",
+      "@id": personId,
+      url: pages[lang],
       name: me.signature,
       alternateName: "Charaf Naai",
       jobTitle: fr ? "Développeur web freelance" : "Freelance web developer",
       homeLocation: { "@type": "Country", name: me.location },
       image: origin + portrait,
+      knowsAbout: offerings.map(service => service.title),
       sameAs: [me.github, me.linkedin],
     },
   };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile).replace(/</g, "\\u003c") }} />
+      <StructuredData data={profile} />
       <SectionReveal />
       <Hero fr={fr} />
       <main className="wrap">
         <Projects fr={fr} />
-        <ServiceIndex fr={fr} services={fr ? frenchServices : services} />
+        <ServiceIndex fr={fr} services={offerings} href={servicePaths[lang]} />
         <Process fr={fr} />
       </main>
       <Contact fr={fr} />

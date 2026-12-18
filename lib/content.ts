@@ -75,13 +75,15 @@ export const work = {
   projects: [
     {
       title: "Studio Vale",
+      slug: "studio-vale" as const,
       purpose: "Studio Vale homepage featuring a model portrait and a link to book a shoot",
-      category: "Photography portfolio with a booking link",
+      category: "Model photography portfolio",
       image: "/work/studio-vale-photography-portfolio.webp",
       href: "https://portfolio-models-seven.vercel.app/",
     },
     {
       title: "Thornfield Woods",
+      slug: "thornfield-woods" as const,
       purpose: "Sales site for homes in a pine forest",
       category: "Real estate website for homes in a pine forest",
       image: "/work/thornfield-woods-real-estate.webp",
@@ -89,6 +91,7 @@ export const work = {
     },
     {
       title: "ClientOS",
+      slug: "clientos" as const,
       purpose: "ClientOS dashboard showing leads, clients and upcoming meetings",
       category: "Agency CRM for tracking leads, clients and meetings",
       image: "/work/clientos-agency-crm.webp",
@@ -96,22 +99,25 @@ export const work = {
     },
     {
       title: "Vesper",
+      slug: "vesper" as const,
       purpose: "Vesper furniture homepage featuring a cream sofa in a softly lit living room at dusk",
-      category: "Furniture brand website",
+      category: "Furniture storefront with a shopping bag",
       image: "/work/vesper-furniture-website.webp",
       href: "https://portfolio-fournitures.vercel.app/",
     },
     {
       title: "Jouci",
+      slug: "jouci" as const,
       purpose: "Landing page for a cold-pressed juice brand",
-      category: "Landing page for cold-pressed juices",
+      category: "Animated juice brand website",
       image: "/work/jouci-juice-landing-page.webp",
       href: "https://portfolio-juice.vercel.app/",
     },
     {
       title: "MindCare",
+      slug: "mindcare" as const,
       purpose: "Website for booking and managing mental health appointments",
-      category: "Mental health appointment booking and management",
+      category: "Mental health booking prototype",
       image: "/work/mindcare-appointment-booking.webp",
       href: "https://portfolio-healthcare.vercel.app/",
     },

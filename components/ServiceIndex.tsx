@@ -4,7 +4,7 @@ import type { Service } from "@/lib/content";
 
 const number = (index: number) => String(index).padStart(2, "0");
 
-export default function ServiceIndex({ fr, services }: { fr: boolean; services: Service[] }) {
+export default function ServiceIndex({ fr, services, href }: { fr: boolean; services: Service[]; href: string }) {
   return (
     <section id="services">
       <div className="index-heading">
@@ -29,6 +29,9 @@ export default function ServiceIndex({ fr, services }: { fr: boolean; services: 
           <p className="offering-copy">{service.description}</p>
         </details>
       ))}
+      <a className="service-guide" href={href}>
+        {fr ? "Création de sites web au Maroc et demande de devis" : "Web development in Morocco and project quotes"} <span aria-hidden="true">→</span>
+      </a>
     </section>
   );
 }

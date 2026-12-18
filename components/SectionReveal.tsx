@@ -28,8 +28,7 @@ export default function SectionReveal() {
     }
     gsap.utils.toArray<HTMLElement>("main > section, footer").forEach(section => {
       gsap.from(section, {
-        y: 36,
-        autoAlpha: 0,
+        y: 24,
         duration: 0.8,
         ease: "power2.out",
         scrollTrigger: { trigger: section, start: "top 88%", once: true },

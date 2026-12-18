@@ -131,6 +131,12 @@ main section + section { border-top: 1px solid var(--line) }
 .screen-visit .arrow { width: 1em; height: 1em; transform: rotate(-8deg) }
 .screen:hover img,.screen:focus-visible img { transform: scale(1.07) }
 .screen:hover .screen-visit,.screen:focus-visible .screen-visit { opacity: 1 }
+@media (hover: none) {
+  .screen-visit {
+    inset: auto auto 8px 8px; padding: 7px 11px; border-radius: 8px;
+    font-size: 13px; opacity: 1; background: var(--paper);
+  }
+}
 .screen:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
 @media (prefers-reduced-motion: reduce) { .screen img,.screen-visit { transition: none } }
 .caption { justify-content: space-between; line-height: 1.1 }
@@ -271,3 +277,41 @@ footer { background: radial-gradient(ellipse at 78% 110%,#bd2519,transparent 65%
   html { scroll-behavior: auto }
   * { transition: none !important }
 }
+
+/* Project pages */
+.demo-link,.study a { display: inline-flex; gap: .5em; align-items: center; min-height: 44px }
+.demo-link:hover,.study a:hover { color: var(--accent) }
+.study { max-width: 1260px }
+.study nav,.study-intro,.study-end {
+  display: flex; align-items: center; justify-content: space-between; gap: 1em;
+}
+.study nav,.study-end { padding-block: 1em }
+.study nav { border-bottom: 1px solid var(--line) }
+.study .mark { width: clamp(56px,8vw,100px) }
+.study .language { position: static }
+.study header { padding-block: var(--space) calc(var(--space) * .55) }
+.study .label { color: var(--accent) }
+.study h1 { font-size: min(9.4vw,128px); margin: .18em 0 .3em }
+.study-intro { flex-wrap: wrap; font-size: clamp(19px,2vw,30px) }
+.study-intro p { max-width: 32em; text-wrap: pretty }
+.study-intro a { border-bottom: 1px solid var(--accent); font-size: .88em }
+.study img { display: block; width: 100%; height: auto; border-radius: 14px }
+.study .meta { margin: 1em 0 var(--space) }
+.study section {
+  display: grid; grid-template-columns: 2fr 3fr; gap: 6%;
+  padding-block: calc(var(--space) * .5); border-top: 1px solid var(--line);
+}
+.study h2 { font-size: clamp(27px,3vw,46px); line-height: 1.05; letter-spacing: -.05em; text-wrap: balance }
+.study section p { color: var(--muted); font-size: clamp(17px,1.45vw,22px); line-height: 1.55 }
+.study-end { border-top: 1px solid var(--line) }
+@media (max-width: 700px) {
+  .study section { grid-template-columns: 1fr; gap: 1em }
+  .study nav,.study-end { font-size: 14px }
+}
+
+.service-guide { display: inline-flex; gap: .5em; align-items: center; min-height: 44px; margin-top: 1em; font-size: clamp(17px,1.5vw,24px) }
+.service-guide,.guide section a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .2em }
+.service-guide:hover { color: var(--accent) }
+.guide h1 { font-size: min(10vw,118px); text-wrap: balance }
+.guide section a { display: inline }
+.study-end { flex-wrap: wrap }
