@@ -1,12 +1,12 @@
 import { processSteps, services, work } from "./content";
 
 const projects = {
-  "Studio Vale": ["Portfolio photo", "Portrait en couverture du site de Studio Vale avec un lien pour réserver une séance"],
-  "Thornfield Woods": ["Site immobilier", "Présentation des maisons à vendre dans la pinède de Thornfield Woods"],
-  ClientOS: ["CRM pour agence marketing", "Tableau de bord ClientOS avec prospects, clients et prochains rendez-vous"],
+  "Studio Vale": ["Portfolio photo avec lien de réservation", "Portrait en couverture du site de Studio Vale avec un lien pour réserver une séance"],
+  "Thornfield Woods": ["Site immobilier pour la vente de maisons en forêt", "Présentation des maisons à vendre dans la pinède de Thornfield Woods"],
+  ClientOS: ["CRM pour le suivi des prospects, des clients et des rendez-vous", "Tableau de bord ClientOS avec prospects, clients et prochains rendez-vous"],
   Vesper: ["Site vitrine de mobilier", "Canapé crème dans un salon au crépuscule sur la page d’accueil de Vesper"],
-  Jouci: ["Site de marque", "Page de présentation des jus pressés à froid de Jouci"],
-  MindCare: ["Prise de rendez-vous en ligne", "Interface de réservation et de gestion des consultations de santé mentale"],
+  Jouci: ["Page de présentation de jus pressés à froid", "Page de présentation des jus pressés à froid de Jouci"],
+  MindCare: ["Réservation et gestion de consultations de santé mentale", "Interface de réservation et de gestion des consultations de santé mentale"],
 } satisfies Record<string, [string, string]>;
 
 export const frenchProjects = work.projects.map(project => {
@@ -17,19 +17,19 @@ export const frenchProjects = work.projects.map(project => {
 const offerings = {
   design: {
     title: "Design web",
-    description: "Je choisis les couleurs, les caractères et les animations qui correspondent à votre marque. Vous testez une maquette interactive avant le développement.",
+    description: "Je conçois la mise en page, la typographie et les animations en fonction de votre identité visuelle. Vous testez une maquette interactive avant le développement.",
   },
   development: {
     title: "Développement web",
-    description: "Je crée des sites rapides et accessibles avec Next.js. Un éditeur de contenu vous permet de modifier vos pages en toute autonomie.",
+    description: "Je développe des sites vitrines, des outils de réservation et des tableaux de bord avec Next.js. Je peux intégrer un éditeur pour que vous puissiez modifier vos pages.",
   },
   mobile: {
-    title: "Expérience mobile",
-    description: "J’adapte les menus et les formulaires aux petits écrans, puis je teste la navigation sur des appareils tactiles.",
+    title: "Design responsive",
+    description: "J’adapte les menus, les images et les formulaires à chaque écran. Sur mobile, je teste des actions concrètes comme la prise de rendez-vous.",
   },
   launch: {
-    title: "Mise en ligne et suivi",
-    description: "Je configure l’hébergement, le référencement naturel et les outils de mesure d’audience. Après la mise en ligne, je vous accompagne pour les mises à jour.",
+    title: "SEO et mise en ligne",
+    description: "Je configure l’hébergement et la mesure d’audience. Pour le référencement naturel, je rédige les titres et les descriptions et je vérifie que Google peut accéder aux pages.",
   },
 };
 
@@ -38,8 +38,8 @@ export const frenchServices = services.map(service => ({
 }));
 
 export const frenchSteps: typeof processSteps.steps = [
-  { title: "Échange", duration: "Semaine 1", description: "Nous précisons vos objectifs et les besoins de vos clients. Je vous propose un calendrier et une liste de livrables." },
-  { title: "Maquettes", duration: "Semaines 1 à 3", description: "Je dessine la structure des pages et propose une direction visuelle. Nous affinons ensemble les maquettes." },
-  { title: "Code", duration: "Semaines 3 à 6", description: "Je développe le site pour ordinateur et mobile. Un lien privé vous permet de suivre son évolution." },
-  { title: "Lancement", duration: "Dès la semaine 6", description: "Je teste le site, le mets en ligne et vous montre comment modifier le contenu. Je reste disponible après le lancement." },
+  { title: "Cadrage", duration: "Semaine 1", description: "Nous définissons les besoins de vos clients, les pages à créer, les fonctionnalités et la date de lancement." },
+  { title: "Maquettes", duration: "Semaines 1 à 3", description: "Vous validez la mise en page et testez le parcours de vos clients, de la page d’accueil à la prise de contact." },
+  { title: "Code", duration: "Semaines 3 à 6", description: "Je vous envoie un lien pour tester le site sur téléphone et ordinateur à mesure que je le développe." },
+  { title: "Lancement", duration: "Dès la semaine 6", description: "Je vérifie les liens et les formulaires, publie le site et vous montre comment modifier le contenu. Je reste disponible après le lancement." },
 ];

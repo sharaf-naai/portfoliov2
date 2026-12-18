@@ -21,56 +21,51 @@ export type Service = {
   id: string;
   title: string;
   description: string;
-  tags: string[];
 };
 
 export const services: Service[] = [
   {
     id: "design",
     title: "Web Design",
-    description: "I turn your brand into page layouts, typography and motion, then build a clickable prototype so you can try the design before development.",
-    tags: ["UI", "UX", "Motion", "Design systems"],
+    description: "I design the layout, typography and animations around your brand. You can try the navigation in a clickable prototype before I write code.",
   },
   {
     id: "development",
     title: "Web Development",
-    description: "I build fast, accessible websites with Next.js and connect a content editor so you can update pages yourself.",
-    tags: ["Next.js", "GSAP", "CMS", "A11y"],
+    description: "I build websites and web apps with Next.js, including booking systems and client dashboards. I can add a content editor so you can update pages yourself.",
   },
   {
     id: "mobile",
-    title: "Mobile Experience",
-    description: "I adapt navigation, forms and interactions for smaller screens, then test how they feel on touch devices.",
-    tags: ["Responsive", "Touch", "PWA", "Perf"],
+    title: "Responsive Design",
+    description: "I adapt menus, images and forms to each screen size and test tasks like booking an appointment on a phone.",
   },
   {
     id: "launch",
-    title: "Launch & Support",
-    description: "I set up hosting, search metadata and analytics, check the site before launch and help you make updates after it goes live.",
-    tags: ["Hosting", "Analytics", "SEO", "QA"],
+    title: "SEO & Launch",
+    description: "I set up hosting and analytics, write page titles and descriptions, and check that search engines can find your pages.",
   },
 ];
 
 export const processSteps = {
   steps: [
     {
-      title: "Discover",
-      description: "A call to understand your goals, your audience and what success looks like. You get a clear scope and timeline.",
+      title: "Scope",
+      description: "We agree on what visitors need to do, which pages and features to build, and when to launch.",
       duration: "Week 1",
     },
     {
       title: "Design",
-      description: "Moodboards, wireframes, then full designs. We iterate together until it looks and feels right.",
+      description: "You review the page layouts and try the main steps a customer would take, from the first visit to an enquiry.",
       duration: "Weeks 1–3",
     },
     {
       title: "Build",
-      description: "Hand-coded, responsive and fast. A live preview link lets you follow the progress as it comes together.",
+      description: "I send you a preview link so you can test the site on your phone and computer as I build it.",
       duration: "Weeks 3–6",
     },
     {
       title: "Launch",
-      description: "Testing, deployment and a walkthrough so you can edit it yourself. I stick around after go-live.",
+      description: "I test the links and forms, publish the site and show you how to update it. I’m available for changes after launch.",
       duration: "Week 6+",
     },
   ],
@@ -81,48 +76,42 @@ export const work = {
     {
       title: "Studio Vale",
       purpose: "Studio Vale homepage featuring a model portrait and a link to book a shoot",
-      category: "Photography portfolio",
-      year: "2026",
+      category: "Photography portfolio with a booking link",
       image: "/work/studio-vale-photography-portfolio.webp",
       href: "https://portfolio-models-seven.vercel.app/",
     },
     {
       title: "Thornfield Woods",
       purpose: "Sales site for homes in a pine forest",
-      category: "Real estate website",
-      year: "2026",
+      category: "Real estate website for homes in a pine forest",
       image: "/work/thornfield-woods-real-estate.webp",
       href: "https://portfolio-houses.vercel.app/",
     },
     {
       title: "ClientOS",
       purpose: "ClientOS dashboard showing leads, clients and upcoming meetings",
-      category: "Social media marketing agency CRM",
-      year: "2026",
+      category: "Agency CRM for tracking leads, clients and meetings",
       image: "/work/clientos-agency-crm.webp",
       href: "https://portfolio-crm-qqld.vercel.app/",
     },
     {
       title: "Vesper",
       purpose: "Vesper furniture homepage featuring a cream sofa in a softly lit living room at dusk",
-      category: "Furniture website",
-      year: "2026",
+      category: "Furniture brand website",
       image: "/work/vesper-furniture-website.webp",
       href: "https://portfolio-fournitures.vercel.app/",
     },
     {
       title: "Jouci",
       purpose: "Landing page for a cold-pressed juice brand",
-      category: "Juice brand landing page",
-      year: "2026",
+      category: "Landing page for cold-pressed juices",
       image: "/work/jouci-juice-landing-page.webp",
       href: "https://portfolio-juice.vercel.app/",
     },
     {
       title: "MindCare",
       purpose: "Website for booking and managing mental health appointments",
-      category: "Healthcare booking platform",
-      year: "2026",
+      category: "Mental health appointment booking and management",
       image: "/work/mindcare-appointment-booking.webp",
       href: "https://portfolio-healthcare.vercel.app/",
     },

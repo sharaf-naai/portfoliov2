@@ -12,8 +12,8 @@ export function portfolioMetadata(lang: keyof typeof pages): Metadata {
     ? "Développeur web freelance au Maroc | Sharaf Naai"
     : "Freelance Web Developer in Morocco | Sharaf Naai";
   const description = fr
-    ? "Création de sites vitrines, de portfolios et d’applications web sur mesure au Maroc. Découvrez mes réalisations et parlons de votre projet."
-    : "I’m Sharaf Naai, a freelance web developer in Morocco. Explore my custom business websites, photography portfolios and booking apps, or get in touch.";
+    ? "Sharaf Naai, développeur web freelance au Maroc. Découvrez mes sites vitrines et applications sur mesure, du CRM à la prise de rendez-vous en ligne."
+    : "Sharaf Naai, freelance web developer in Morocco. Explore my business websites and custom web apps, including an agency CRM and a booking platform.";
   const images = [{ url: origin + portrait, alt: me.signature }];
   return {
     title, description,

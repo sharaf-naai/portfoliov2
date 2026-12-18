@@ -8,7 +8,7 @@ export default function ServiceIndex({ fr, services }: { fr: boolean; services: 
   return (
     <section id="services">
       <div className="index-heading">
-        <h2>{fr ? <>Mes <em>services</em></> : <>What I <em>do</em></>}</h2>
+        <h2>{fr ? <>Services <em>web</em></> : <>My <em>services</em></>}</h2>
         <span aria-hidden="true">01 — {number(services.length)}</span>
       </div>
       {services.map((service, index) => (
@@ -26,10 +26,7 @@ export default function ServiceIndex({ fr, services }: { fr: boolean; services: 
               <path d="M4 20 20 4M4 4h16v16" />
             </svg>
           </summary>
-          <div className="offering-copy">
-            <p>{service.description}</p>
-            <p className="meta">{service.tags.join("  /  ")}</p>
-          </div>
+          <p className="offering-copy">{service.description}</p>
         </details>
       ))}
     </section>

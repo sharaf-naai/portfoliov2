@@ -50,7 +50,7 @@ function Hero({ fr }: Props) {
       </div>
       <a className="hero-link start" href={`mailto:${me.email}?subject=${fr ? "Projet%20web" : "Project%20idea"}&body=${opener}`}>
         <span>{fr ? <>Lancer un<br />projet</> : <>Start a<br />project</>}</span>
-        <small>{fr ? "Par e-mail" : "Tell me your idea"} <Arrow /></small>
+        <small>{fr ? "Par e-mail" : "By email"} <Arrow /></small>
       </a>
       <a className="hero-link expertise" href="#services">
         <span>{fr ? <>Design et<br />développement</> : <>Design &amp;<br />development</>}</span>
@@ -74,10 +74,10 @@ function Projects({ fr }: Props) {
   return (
     <section id="work">
       <div className="section-head">
-        <h2>{fr ? <>Mes <em>projets</em></> : <>Selected <em>work</em></>}</h2>
+        <h2>{fr ? <>Projets <em>web</em></> : <>Web <em>projects</em></>}</h2>
         <p>{fr
-          ? "Je suis Sharaf Naai, développeur web freelance au Maroc. Je crée des sites vitrines et des applications sur mesure, du portfolio photo à la plateforme de réservation."
-          : "I’m Sharaf Naai, a freelance web developer based in Morocco. I design and build websites and web apps, from photography portfolios to appointment booking platforms."}</p>
+          ? "Je suis Sharaf Naai, développeur web freelance au Maroc. Je conçois et développe des sites vitrines et des applications web sur mesure."
+          : "I’m Sharaf Naai, a freelance web developer in Morocco. I design and build business websites and custom web apps."}</p>
       </div>
       <div className="gallery">
         {(fr ? frenchProjects : work.projects).map(project => (
@@ -88,7 +88,7 @@ function Projects({ fr }: Props) {
             </a>
             <figcaption>
               <span className="caption">{project.title}</span>
-              <span className="meta">{project.category} · {project.year}</span>
+              <span className="meta">{project.category}</span>
             </figcaption>
           </figure>
         ))}
@@ -100,7 +100,7 @@ function Projects({ fr }: Props) {
 function Process({ fr }: Props) {
   return (
     <section id="process">
-      <h2>{fr ? <>Ma <em>méthode</em></> : <>How I <em>work</em></>}</h2>
+      <h2>{fr ? <>Étapes du <em>projet</em></> : <>Project <em>timeline</em></>}</h2>
       <ol>
         {(fr ? frenchSteps : processSteps.steps).map(step => (
           <li key={step.title}>

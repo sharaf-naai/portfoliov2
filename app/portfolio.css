@@ -168,7 +168,6 @@ ol { grid-template-columns: repeat(4,1fr) }
 .offering[open] .arrow { transform: rotate(90deg); color: var(--accent) }
 .offering[open] .ordinal { color: var(--accent) }
 .offering-copy { margin-left: var(--indent); max-width: 38em; padding: 0 0 2em; font-size: clamp(16px,1.35vw,24px) }
-.offering-copy .meta { margin-top: 1em }
 @media (min-width: 961px) and (hover: hover) {
   .offering summary:hover {
     background: radial-gradient(ellipse 35% 140% at var(--spot-x, 50%) var(--spot-y, 50%), #840d2980, transparent);
