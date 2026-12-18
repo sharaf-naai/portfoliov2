@@ -153,6 +153,7 @@ export const work = {
       category: "Model photography studio",
       year: "2026",
       image: "/work/models.webp",
+      href: "https://portfolio-models-seven.vercel.app/",
     },
     {
       title: "Thornfield Woods",
@@ -160,6 +161,7 @@ export const work = {
       category: "Real estate",
       year: "2026",
       image: "/work/houses.webp",
+      href: "https://portfolio-houses.vercel.app/",
     },
     {
       title: "ClientOS",
@@ -167,6 +169,7 @@ export const work = {
       category: "Social media marketing agency CRM",
       year: "2026",
       image: "/work/clientos.webp",
+      href: "https://portfolio-crm-qqld.vercel.app/",
     },
     {
       title: "Vesper",
@@ -174,6 +177,7 @@ export const work = {
       category: "A furniture house after dusk",
       year: "2026",
       image: "/work/fournitures.webp",
+      href: "https://portfolio-fournitures.vercel.app/",
     },
     {
       title: "Jouci",
@@ -181,6 +185,7 @@ export const work = {
       category: "Brand site",
       year: "2026",
       image: "/work/juice.webp",
+      href: "https://portfolio-juice.vercel.app/",
     },
     {
       title: "MindCare",
@@ -188,6 +193,7 @@ export const work = {
       category: "Healthcare booking and management",
       year: "2026",
       image: "/work/healthcare.webp",
+      href: "https://portfolio-healthcare.vercel.app/",
     },
   ],
 };

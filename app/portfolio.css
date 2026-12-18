@@ -121,6 +121,13 @@ main section + section { border-top: 1px solid var(--line) }
 .screen { position: relative; display: block; overflow: hidden; border-radius: clamp(12px,1.35vw,24px); background: #340509 }
 .screen { aspect-ratio: 3456 / 1994 }
 .screen img { object-fit: cover }
+.screen img,.screen-visit { transition: transform .65s cubic-bezier(.2,.7,.2,1), opacity .45s ease }
+.screen-visit { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: .6em; color: white; background: rgb(73 8 26 / 78%); font-size: clamp(16px,2vw,28px); font-weight: 500; opacity: 0 }
+.screen-visit .arrow { width: 1em; height: 1em; transform: rotate(-8deg) }
+.screen:hover img,.screen:focus-visible img { transform: scale(1.07) }
+.screen:hover .screen-visit,.screen:focus-visible .screen-visit { opacity: 1 }
+.screen:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
+@media (prefers-reduced-motion: reduce) { .screen img,.screen-visit { transition: none } }
 .caption { justify-content: space-between; line-height: 1.1 }
 .project .caption { margin: .55em 0 .18em }
 ol { grid-template-columns: repeat(4,1fr) }

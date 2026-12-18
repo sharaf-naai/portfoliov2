@@ -75,7 +75,10 @@ function Projects() {
       <div className="gallery">
         {work.projects.map(project => (
           <figure className="project" key={project.title}>
-            <div className="screen"><Image fill unoptimized src={project.image} alt={project.purpose} /></div>
+            <a className="screen" href={project.href} target="_blank" rel="noreferrer" aria-label={`Visite site ${project.title}`}>
+              <Image fill unoptimized src={project.image} alt={project.purpose} />
+              <span className="screen-visit">Visite site <Arrow /></span>
+            </a>
             <figcaption>
               <span className="caption">{project.title}</span>
               <span className="meta">{project.category} · {project.year}</span>
