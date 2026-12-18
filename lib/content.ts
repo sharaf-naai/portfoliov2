@@ -148,11 +148,11 @@ export const work = {
   intro: "A handful of things I've built recently. Made to be remembered, not just visited.",
   projects: [
     {
-      title: "Jouci",
-      purpose: "Landing page for a cold-pressed juice brand",
-      category: "Brand site",
+      title: "Studio Vale",
+      purpose: "Studio Vale homepage featuring a model portrait and a link to book a shoot",
+      category: "Model photography studio",
       year: "2026",
-      image: "/work/juice.webp",
+      image: "/work/models.webp",
     },
     {
       title: "Thornfield Woods",
@@ -160,6 +160,34 @@ export const work = {
       category: "Real estate",
       year: "2026",
       image: "/work/houses.webp",
+    },
+    {
+      title: "ClientOS",
+      purpose: "ClientOS dashboard showing leads, clients and upcoming meetings",
+      category: "Social media marketing agency CRM",
+      year: "2026",
+      image: "/work/clientos.webp",
+    },
+    {
+      title: "Vesper",
+      purpose: "Vesper furniture homepage featuring a cream sofa in a softly lit living room at dusk",
+      category: "A furniture house after dusk",
+      year: "2026",
+      image: "/work/fournitures.webp",
+    },
+    {
+      title: "Jouci",
+      purpose: "Landing page for a cold-pressed juice brand",
+      category: "Brand site",
+      year: "2026",
+      image: "/work/juice.webp",
+    },
+    {
+      title: "MindCare",
+      purpose: "Website for booking and managing mental health appointments",
+      category: "Healthcare booking and management",
+      year: "2026",
+      image: "/work/healthcare.webp",
     },
   ],
 };
