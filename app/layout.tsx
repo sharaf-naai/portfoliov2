@@ -3,8 +3,18 @@ import { me } from "@/lib/content";
 import "./portfolio.css";
 
 export const metadata: Metadata = {
-  title: `${me.name} — ${me.title}`,
-  description: `Portfolio of ${me.signature}, ${me.title.toLowerCase()} based in ${me.location}.`,
+  metadataBase: new URL("https://sharafnaai.dev"),
+  title: `${me.signature} | Web Developer in Morocco`,
+  description: `Sharaf Naai (also known as Charaf Naai) is a web developer in Morocco, designing and building distinctive websites for people and brands.`,
+  alternates: { canonical: "/" },
+  keywords: ["Sharaf Naai", "Charaf Naai", "Sharaf N. Naai", "web developer Morocco", "website designer Morocco"],
+  openGraph: {
+    type: "website",
+    url: "https://sharafnaai.dev",
+    title: "Sharaf Naai | Web Developer in Morocco",
+    description: "Portfolio of Sharaf Naai, web developer and website designer in Morocco.",
+    siteName: "Sharaf Naai",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
