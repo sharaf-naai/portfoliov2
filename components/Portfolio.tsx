@@ -65,7 +65,7 @@ function Hero({ fr }: Props) {
         <span>{fr ? <>Envoyer un<br />message</> : <>Send a<br />message</>}</span>
         <small>WhatsApp <Arrow /></small>
       </a>
-      <span className="edition">© {new Date().getFullYear()}</span>
+      <span className="edition">©︎ {new Date().getFullYear()}</span>
       <a className="scroll" href="#work" aria-label={fr ? "Voir mes projets" : "Scroll to selected work"}><Arrow /></a>
     </header>
   );
@@ -129,7 +129,7 @@ function Contact({ fr }: Props) {
           {me.email}
         </a>
         <div className="footer-row">
-          <span><Mark />© {new Date().getFullYear()} {me.signature}</span>
+          <span><Mark />©︎ {new Date().getFullYear()} {me.signature}</span>
           <div className="socials">
             {footer.socials.map(link => <a key={link.label} href={link.href}>{link.label} <Arrow /></a>)}
           </div>

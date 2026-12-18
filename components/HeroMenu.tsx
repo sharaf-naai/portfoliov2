@@ -16,7 +16,7 @@ export default function HeroMenu({ fr }: { fr: boolean }) {
       <nav id="hero-menu" aria-label={fr ? "Menu principal" : "Main"} popover="auto" ref={menu}>
         {nav.links.map((link, index) => (
           <a key={link.href} href={link.href} onClick={() => menu.current?.hidePopover()}>
-            {fr ? ["Projets", "Services", "Méthode", "Contact"][index] : link.label}<span aria-hidden="true">↗</span>
+            {fr ? ["Projets", "Services", "Méthode", "Contact"][index] : link.label}<span aria-hidden="true">↗︎</span>
           </a>
         ))}
       </nav>
