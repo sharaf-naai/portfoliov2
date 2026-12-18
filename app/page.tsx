@@ -1,6 +1,7 @@
 import Image from "next/image";
 import ServiceIndex from "@/components/ServiceIndex";
 import HeroMenu from "@/components/HeroMenu";
+import SectionReveal from "@/components/SectionReveal";
 import { footer, me, processSteps, work } from "@/lib/content";
 
 function Arrow() {
@@ -126,6 +127,7 @@ function Contact() {
 export default function Home() {
   return (
     <>
+      <SectionReveal />
       <Hero />
       <main className="wrap">
         <Projects />
