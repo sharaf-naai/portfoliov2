@@ -1,35 +1,21 @@
-import { processSteps, services, work } from "./content";
-
-const projects = {
-  "Studio Vale": ["Portfolio de photographe de mode", "Portrait en couverture du site de Studio Vale avec un lien pour réserver une séance"],
-  "Thornfield Woods": ["Site immobilier pour la vente de maisons en forêt", "Présentation des maisons à vendre dans la pinède de Thornfield Woods"],
-  ClientOS: ["CRM pour le suivi des prospects, des clients et des rendez-vous", "Tableau de bord ClientOS avec prospects, clients et prochains rendez-vous"],
-  Vesper: ["Boutique de mobilier avec panier", "Canapé crème dans un salon au crépuscule sur la page d’accueil de Vesper"],
-  Jouci: ["Site animé pour une marque de jus", "Page de présentation des jus pressés à froid de Jouci"],
-  MindCare: ["Prototype de réservation en santé mentale", "Interface de réservation et de gestion des consultations de santé mentale"],
-} satisfies Record<string, [string, string]>;
-
-export const frenchProjects = work.projects.map(project => {
-  const [category, purpose] = projects[project.title as keyof typeof projects];
-  return { ...project, category, purpose };
-});
+import { processSteps, services } from "./content";
 
 const offerings = {
   design: {
     title: "Design web",
-    description: "Je conçois la mise en page, la typographie et les animations en fonction de votre identité visuelle. Vous testez une maquette interactive avant le développement.",
+    description: "Nous traduisons votre identité en choix de typographie, de composition et de mouvement. Vous testez une maquette interactive avant le développement.",
   },
   development: {
     title: "Développement web",
-    description: "Je développe des sites vitrines, des outils de réservation et des tableaux de bord avec Next.js. Je peux intégrer un éditeur pour que vous puissiez modifier vos pages.",
+    description: "Nous développons des sites vitrines, des outils de réservation et des tableaux de bord avec Next.js. Nous pouvons intégrer un éditeur pour que vous puissiez modifier vos pages.",
   },
   mobile: {
     title: "Design responsive",
-    description: "J’adapte les menus, les images et les formulaires à chaque écran. Sur mobile, je teste des actions concrètes comme la prise de rendez-vous.",
+    description: "Nous ajustons le cadrage des images, le rythme du texte et le fonctionnement des menus et formulaires à chaque écran.",
   },
   launch: {
     title: "SEO et mise en ligne",
-    description: "Je configure l’hébergement et la mesure d’audience. Pour le référencement naturel, je rédige les titres et les descriptions et je vérifie que Google peut accéder aux pages.",
+    description: "Nous configurons l’hébergement et la mesure d’audience. Pour le référencement naturel, nous rédigeons les titres et les descriptions et nous vérifions que Google peut accéder aux pages.",
   },
 };
 
@@ -37,9 +23,29 @@ export const frenchServices = services.map(service => ({
   ...service, ...offerings[service.id as keyof typeof offerings],
 }));
 
-export const frenchSteps: typeof processSteps.steps = [
-  { title: "Cadrage", duration: "Semaine 1", description: "Nous définissons les besoins de vos clients, les pages à créer, les fonctionnalités et la date de lancement." },
-  { title: "Maquettes", duration: "Semaines 1 à 3", description: "Vous validez la mise en page et testez le parcours de vos clients, de la page d’accueil à la prise de contact." },
-  { title: "Code", duration: "Semaines 3 à 6", description: "Je vous envoie un lien pour tester le site sur téléphone et ordinateur à mesure que je le développe." },
-  { title: "Lancement", duration: "Dès la semaine 6", description: "Je vérifie les liens et les formulaires, publie le site et vous montre comment modifier le contenu. Je reste disponible après le lancement." },
+export const frenchSteps: typeof processSteps = [
+  {
+    title: "Découverte",
+    statement: "Tout projet commence par une conversation.",
+    description: "Nous prenons le temps de comprendre votre marque, votre public et vos ambitions. Ensemble, nous définissons les objectifs du site et ce qui fait la singularité de votre marque.",
+    label: "Recherche / Stratégie / Positionnement",
+  },
+  {
+    title: "Direction",
+    statement: "Une vision prend forme.",
+    description: "Typographie, photographie, composition et mouvement dessinent le langage visuel de votre site. Vous découvrez la direction artistique avant le début du développement.",
+    label: "Direction artistique / Langage visuel / Prototypage",
+  },
+  {
+    title: "Création",
+    statement: "Chaque détail a sa raison d’être.",
+    description: "Nous concevons et développons votre site en affinant chaque interaction, chaque mise en page et chaque transition. Des présentations régulières vous permettent de suivre le travail et de nous faire part de vos impressions.",
+    label: "Design / Développement / Interaction",
+  },
+  {
+    title: "Lancement",
+    statement: "Votre site s’ouvre au monde.",
+    description: "Avant la mise en ligne, nous testons les performances, l’accessibilité et l’affichage sur différents appareils. Une fois le site en ligne, nous vous accompagnons pour que vous puissiez le gérer en toute confiance.",
+    label: "Tests / Mise en ligne / Accompagnement",
+  },
 ];

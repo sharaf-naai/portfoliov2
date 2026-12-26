@@ -1,6 +1,6 @@
-// Personal details (from my-info.md).
-export const me = {
-  signature: "Sharaf Naai", // the big hand-signed name in the hero
+export const studio = {
+  name: "HONOR Web Studios",
+  founder: "Sharaf Naai",
   location: "Morocco",
   email: "charafeddinenaai@gmail.com",
   whatsapp: "https://wa.me/212681679598",
@@ -8,12 +8,20 @@ export const me = {
   linkedin: "https://www.linkedin.com/in/charaf-e-naai-3970b4219",
 };
 
+export function whatsappLink(fr: boolean) {
+  const message = fr
+    ? "Bonjour HONOR, j'aimerais échanger avec vous au sujet d'un projet web."
+    : "Hello HONOR, I'd love to discuss a website project with you.";
+  return `${studio.whatsapp}?text=${encodeURIComponent(message)}`;
+}
+
 export const nav = {
   links: [
-    { label: "Work", href: "#work" },
-    { label: "Services", href: "#services" },
-    { label: "Process", href: "#process" },
-    { label: "Contact", href: "#contact" },
+    { numeral: "I", label: "Selected Works", fr: "Projets sélectionnés", href: "#work" },
+    { numeral: "II", label: "The Studio", fr: "Le Studio", href: "#studio" },
+    { numeral: "III", label: "Expertise", fr: "Expertises", href: "#services" },
+    { numeral: "IV", label: "The Approach", fr: "Notre approche", href: "#process" },
+    { numeral: "V", label: "Contact", fr: "Contact", href: "#contact" },
   ],
 };
 
@@ -27,107 +35,88 @@ export const services: Service[] = [
   {
     id: "design",
     title: "Web Design",
-    description: "I design the layout, typography and animations around your brand. You can try the navigation in a clickable prototype before I write code.",
+    description: "We translate your brand into type, composition and motion. A working prototype lets you try the navigation before development begins.",
   },
   {
     id: "development",
     title: "Web Development",
-    description: "I build websites and web apps with Next.js, including booking systems and client dashboards. I can add a content editor so you can update pages yourself.",
+    description: "We build websites, booking systems and client dashboards with Next.js. When you need to edit pages yourself, we include a content editor.",
   },
   {
     id: "mobile",
     title: "Responsive Design",
-    description: "I adapt menus, images and forms to each screen size and test tasks like booking an appointment on a phone.",
+    description: "We refine the crop of each image, the rhythm of the type and the way menus and forms work on every screen.",
   },
   {
     id: "launch",
     title: "SEO & Launch",
-    description: "I set up hosting and analytics, write page titles and descriptions, and check that search engines can find your pages.",
+    description: "We set up hosting and analytics, write page titles and descriptions, and check that search engines can find your pages.",
   },
 ];
 
-export const processSteps = {
-  steps: [
-    {
-      title: "Scope",
-      description: "We agree on what visitors need to do, which pages and features to build, and when to launch.",
-      duration: "Week 1",
-    },
-    {
-      title: "Design",
-      description: "You review the page layouts and try the main steps a customer would take, from the first visit to an enquiry.",
-      duration: "Weeks 1–3",
-    },
-    {
-      title: "Build",
-      description: "I send you a preview link so you can test the site on your phone and computer as I build it.",
-      duration: "Weeks 3–6",
-    },
-    {
-      title: "Launch",
-      description: "I test the links and forms, publish the site and show you how to update it. I’m available for changes after launch.",
-      duration: "Week 6+",
-    },
-  ],
-};
+export const processSteps = [
+  {
+    title: "Discovery",
+    statement: "Every project begins with a conversation.",
+    description: "We explore your brand, your audience and the ambitions behind your project. Together, we establish what the website needs to achieve and what makes your brand distinct.",
+    label: "Research / Strategy / Positioning",
+  },
+  {
+    title: "Direction",
+    statement: "A vision takes shape.",
+    description: "We establish the visual language of your website through typography, photography, composition and motion. You see the creative direction before development begins.",
+    label: "Art direction / Visual language / Prototyping",
+  },
+  {
+    title: "Creation",
+    statement: "Every detail earns its place.",
+    description: "We design and develop your website, refining each interaction, layout and transition. You remain involved throughout, with regular previews and opportunities for feedback.",
+    label: "Design / Development / Interaction",
+  },
+  {
+    title: "Launch",
+    statement: "Ready for the world.",
+    description: "We test performance, accessibility and responsiveness across devices before launch. Once live, we provide the guidance and support you need to manage your website confidently.",
+    label: "Testing / Deployment / Support",
+  },
+];
 
-export const work = {
-  projects: [
-    {
-      title: "Studio Vale",
-      slug: "studio-vale" as const,
-      purpose: "Studio Vale homepage featuring a model portrait and a link to book a shoot",
-      category: "Model photography portfolio",
-      image: "/work/studio-vale-photography-portfolio.webp",
-      href: "https://portfolio-models-seven.vercel.app/",
-    },
-    {
-      title: "Thornfield Woods",
-      slug: "thornfield-woods" as const,
-      purpose: "Sales site for homes in a pine forest",
-      category: "Real estate website for homes in a pine forest",
-      image: "/work/thornfield-woods-real-estate.webp",
-      href: "https://portfolio-houses.vercel.app/",
-    },
-    {
-      title: "ClientOS",
-      slug: "clientos" as const,
-      purpose: "ClientOS dashboard showing leads, clients and upcoming meetings",
-      category: "Agency CRM for tracking leads, clients and meetings",
-      image: "/work/clientos-agency-crm.webp",
-      href: "https://portfolio-crm-qqld.vercel.app/",
-    },
-    {
-      title: "Vesper",
-      slug: "vesper" as const,
-      purpose: "Vesper furniture homepage featuring a cream sofa in a softly lit living room at dusk",
-      category: "Furniture storefront with a shopping bag",
-      image: "/work/vesper-furniture-website.webp",
-      href: "https://portfolio-fournitures.vercel.app/",
-    },
-    {
-      title: "Jouci",
-      slug: "jouci" as const,
-      purpose: "Landing page for a cold-pressed juice brand",
-      category: "Animated juice brand website",
-      image: "/work/jouci-juice-landing-page.webp",
-      href: "https://portfolio-juice.vercel.app/",
-    },
-    {
-      title: "MindCare",
-      slug: "mindcare" as const,
-      purpose: "Website for booking and managing mental health appointments",
-      category: "Mental health booking prototype",
-      image: "/work/mindcare-appointment-booking.webp",
-      href: "https://portfolio-healthcare.vercel.app/",
-    },
-  ],
+export const projects = {
+  "studio-vale": {
+    title: "Studio Vale",
+    image: "/work/studio-vale-photography-portfolio.webp",
+    href: "https://portfolio-models-seven.vercel.app/",
+  },
+  "thornfield-woods": {
+    title: "Thornfield Woods",
+    image: "/work/thornfield-woods-real-estate.webp",
+    href: "https://portfolio-houses.vercel.app/",
+  },
+  "clientos": {
+    title: "ClientOS",
+    image: "/work/clientos-agency-crm.webp",
+    href: "https://portfolio-crm-qqld.vercel.app/",
+  },
+  "vesper": {
+    title: "Vesper",
+    image: "/work/vesper-furniture-website.webp",
+    href: "https://portfolio-fournitures.vercel.app/",
+  },
+  "jouci": {
+    title: "Jouci",
+    image: "/work/jouci-juice-landing-page.webp",
+    href: "https://portfolio-juice.vercel.app/",
+  },
+  "mindcare": {
+    title: "MindCare",
+    image: "/work/mindcare-appointment-booking.webp",
+    href: "https://portfolio-healthcare.vercel.app/",
+  },
 };
 
 export const footer = {
   socials: [
-    { label: "GitHub", href: me.github },
-    { label: "LinkedIn", href: me.linkedin },
-    { label: "WhatsApp", href: me.whatsapp },
+    { label: "GitHub", href: studio.github },
+    { label: "LinkedIn", href: studio.linkedin },
   ],
 };

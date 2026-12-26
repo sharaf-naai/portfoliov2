@@ -1,0 +1,175 @@
+@property --tint { syntax: "<color>"; inherits: true; initial-value: #650d19 }
+@property --shadow { syntax: "<color>"; inherits: true; initial-value: #21090e }
+
+main:has(#work) { background: #090808 }
+/* Extra native travel between the two overlapping viewport transitions. */
+#work { --exploration: 135svh }
+@media (max-width: 800px), (max-height: 540px) {
+  #work { --exploration: 75svh }
+}
+#work { overflow-anchor: none; display: flow-root; position: relative; --serif: "EB Garamond",Georgia,serif; --gold: #c6ab7c; font: 500 clamp(11px,.85vw,16px)/1.4 Geist,sans-serif; letter-spacing: .12em; transition: --tint 1.15s, --shadow 1.15s }
+.gallery-track { margin-bottom: calc(-1 * var(--passage,0px)); margin-top: calc(-1 * var(--travel,0px)); pointer-events: none }
+.gallery-track::after { content: ""; display: block; height: calc(var(--travel,0px) + var(--exploration) + var(--passage,0px)) }
+.gallery-track .gallery-room { position: sticky; top: 0 }
+.gallery-room:not([inert]) { pointer-events: auto }
+.gallery-room {
+  --art: min(55vw,80svh);
+  min-height: 100svh; display: flex; flex-direction: column; justify-content: center; isolation: isolate; overflow: clip; position: relative; text-align: center;
+  padding: 3.6svh 0 3svh;
+  color: #ece5d8;
+}
+.gallery-room::before,.gallery-room::after {
+  content: ""; position: absolute; pointer-events: none; inset: 0; z-index: -1;
+}
+.gallery-room::before {
+  opacity: calc(var(--ambient,1) * var(--stay,1));
+  background:
+    radial-gradient(ellipse 38% 40% at 50% 33%, #f8dfb31a,transparent),
+    radial-gradient(ellipse 64% 53%, color-mix(in srgb,var(--tint) 48%,transparent),transparent),
+    radial-gradient(ellipse 52% 47%,var(--shadow),transparent);
+}
+.gallery-room::after { background: url("/editorial/grain.svg"); opacity: calc(.048 * var(--ambient,1)) }
+.chapter-heading { --serif: "EB Garamond",Georgia,serif; --gold: #c6ab7c; display: grid; justify-items: center; gap: 8px; color: var(--gold) }
+.chapter-number { display: flex; align-items: center; gap: 16px; font: 500 18px/1 var(--serif) }
+.chapter-number::before,.chapter-number::after { content: ""; width: 46px; height: 1px; background: currentColor; opacity: .42 }
+.halo-frame { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none }
+.gallery-room[inert] { pointer-events: none }
+.gallery-room :is(.chapter-heading,.gallery-plaque) { opacity: calc(var(--text,1) * var(--stay,1)); translate: 0 var(--rise,0) }
+.gallery-stage { opacity: var(--reveal,1) }
+.gallery-stage:not(.rendered) .exhibit:not([data-slot="0"]) { opacity: calc(var(--open,1) * var(--stay,1)) }
+#work h2 { color: #ece5d8; font: 500 clamp(50px,min(6.1vw,8.6svh),124px)/1.04 var(--serif); letter-spacing: -.054em; text-transform: none }
+#work h2 i { font-weight: 500; letter-spacing: -.06em }
+.gallery-stage {
+  position: relative; display: grid; place-items: center; touch-action: pan-y pinch-zoom;
+  user-select: none; -webkit-user-select: none; padding: clamp(24px,3.6svh,84px) 0;
+  perspective: 120vw;
+}
+.gallery-stage::before {
+  content: ""; position: absolute; bottom: 0; width: var(--art); height: 11%;
+  background: radial-gradient(ellipse,#000a,transparent 70%); filter: blur(9px);
+}
+.gallery-stage canvas,.gallery-stage:not(.rendered) .exhibit[data-slot="0"] {
+  translate: 0 var(--approach-y,0px);
+  scale: var(--approach,1);
+}
+.gallery-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.exhibit {
+  position: relative; grid-area: 1/1; width: var(--art); aspect-ratio: 1.65; text-align: center;
+  transform-origin: center; outline-color: var(--gold);
+}
+.exhibit[data-slot="-1"] { transform: translate3d(-114%,0,calc(-.66 * var(--art))) rotateY(-24deg) }
+.exhibit[data-slot="1"] { transform: translate3d(114%,0,calc(-.66 * var(--art))) rotateY(24deg) }
+.exhibit img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(var(--brightness,1)); outline: 2px solid #a48961 }
+.gallery-stage:not(.rendered) .exhibit[data-slot="0"] img { scale: var(--zoom,1) }
+.gallery-room[inert] .gallery-stage:not(.rendered) img { outline-color: rgb(164 137 97 / var(--open,1)) }
+.rendered .exhibit img { visibility: hidden }
+.exhibit span {
+  position: absolute; bottom: 5%; opacity: 0; font-size: 14px; letter-spacing: .16em;
+  text-transform: uppercase; text-shadow: 0 1px 4px black; transition: opacity .4s;
+}
+.exhibit[data-slot="-1"] span { right: 6% }
+.exhibit[data-slot="1"] span { left: 6% }
+.exhibit:not([data-slot="0"]):is(:hover,:focus-visible) span { opacity: 1 }
+.gallery-stage:active,.gallery-stage:active button { cursor: grabbing }
+.gallery-plaque {
+  position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  margin: 0 var(--edge);
+}
+.gallery-count { justify-self: start; font-variant-numeric: tabular-nums; font-size: 1.15em }
+.gallery-count b { margin: 0 .7em; color: var(--gold); font-weight: 500 }
+.gallery-copy { grid-column: 1/-1; grid-row: 1; display: grid; overflow: hidden }
+.gallery-copy div { grid-area: 1/1; transition: opacity .28s,transform .42s var(--ease-smooth) }
+.gallery-copy [aria-hidden=true] { opacity: 0; transform: translateY(-28%); visibility: hidden; transition: opacity .22s,transform .32s,visibility 0s .32s }
+.gallery-copy [aria-hidden=false] { animation: plaque-in .58s var(--ease-smooth) both }
+.gallery-copy p,.preview-cover p { text-transform: uppercase; color: var(--gold); letter-spacing: .23em }
+.gallery-copy h3 { font: 500 clamp(42px,4.3vw,90px)/1 var(--serif); text-transform: uppercase; letter-spacing: .035em; margin: .21em 0 .08em }
+.gallery-copy i,.preview-cover i { font: italic 500 clamp(20px,1.65vw,38px)/1.2 var(--serif); letter-spacing: -.015em }
+.gallery-controls { justify-self: end; display: flex; gap: .8vw }
+.gallery-controls button { width: 48px; height: 48px; display: grid; place-items: center }
+.gallery-controls button:first-child { rotate: 180deg }
+.gallery-controls svg { transition: transform .32s var(--ease-smooth), color .3s; pointer-events: none }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .gallery-controls button:hover svg { transform: translate(var(--mx,0),var(--my,0)); color: var(--gold); transition-duration: .14s }
+}
+.gallery-plaque > small { margin-top: 3px }
+.gallery-view,.gallery-return {
+  grid-column: 2; justify-self: center; min-height: 46px; text-transform: uppercase;
+  margin-top: 6px; letter-spacing: .12em;
+}
+.gallery-view span { margin-left: 5px; font-size: 1.35em; color: var(--gold) }
+.gallery-view:hover { color: var(--gold) }
+.gallery-plaque small { display: block; grid-column: 2; color: #b7afa3; text-transform: uppercase; font-size: .88em }
+@keyframes plaque-in { from,25% { opacity: 0; transform: translateY(32%) } }
+@keyframes chapter-in { from { opacity: 0; translate: 0 15px } }
+html:has(#work dialog[open]) { overflow: hidden }
+#work:has(dialog[open]) :is(.gallery-plaque,.chapter-heading) { opacity: 0; transition: opacity .35s }
+#work:has(dialog[open]) .gallery-stage { scale: .94; opacity: 0; transition: scale .8s var(--ease-smooth), opacity .55s }
+#work dialog {
+  width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 0 0 6vh;
+  overflow-x: hidden; overscroll-behavior: contain; color: var(--ivory); background: #090808;
+  text-align: center; animation: darken 1.05s both;
+}
+#work dialog::backdrop { background: transparent }
+.gallery-return { position: fixed; top: 2vh; left: var(--edge); z-index: 1; padding: 0 18px; background: #090808c9; animation: chapter-in .55s .55s both }
+.preview-cover { position: relative; overflow: clip; height: 100svh; display: grid; place-items: end center; padding-bottom: 9svh }
+.preview-cover img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; animation: enter-work 1.05s var(--ease-editorial) both; outline: 2px solid var(--metal) }
+.preview-cover div { position: relative; width: 100%; padding-top: 26vh; padding-bottom: 9svh; margin-bottom: -9svh; background: linear-gradient(transparent,#090808e0); animation: chapter-in .8s .78s both }
+#work .preview-cover h2 { font-size: clamp(68px,11vw,200px); text-transform: uppercase; letter-spacing: .01em }
+.preview-summary { margin: 13svh auto; width: min(90%,900px); animation: chapter-in .6s .8s both }
+.preview-summary p { font: 500 clamp(30px,3.5vw,64px)/1.08 var(--serif); letter-spacing: -.025em; margin-bottom: 38px }
+.preview-summary small { text-transform: uppercase; line-height: 2; color: var(--gold); font-size: 1em }
+.preview-studies { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2vw; margin: 0 var(--edge) 6vh; align-items: center }
+.preview-studies img { display: block; width: 100% }
+@keyframes enter-work {
+  from { translate: var(--from); width: var(--width); height: var(--height) }
+  to { translate: -2vw -2svh; width: 104vw; height: 104svh }
+}
+@keyframes darken { from { background: transparent } to { background: #090808 } }
+@media (min-aspect-ratio: 3/2) and (max-height: 900px) {
+  .gallery-room { padding-block: 3svh; --art: min(54vw,79svh) }
+  .chapter-heading { gap: 5px }
+  .gallery-copy h3 { font-size: 6.2svh }
+}
+@media (max-aspect-ratio: 1/1) {
+  .gallery-room { --art: 71vw; padding-block: 8svh }
+  .exhibit { aspect-ratio: 1.18 }
+  #work h2 { font-size: 9vw }
+}
+@media (max-width: 650px) and (orientation: portrait) {
+  .gallery-room { --art: 79vw; padding-block: 6svh }
+  #work h2 { font-size: 12vw }
+  .exhibit { aspect-ratio: .86 }
+  .gallery-stage { padding-block: 4svh }
+  .gallery-plaque { grid-template-columns: 1fr auto 1fr }
+  .gallery-copy { grid-column: 1/-1; grid-row: 1 }
+  .gallery-count,.gallery-controls,.gallery-view { margin-top: 6px }
+  .gallery-count { font-size: 11px }
+  .gallery-controls { gap: 0; margin-right: -8px }
+  .gallery-controls button { width: 44px }
+  .gallery-controls svg { width: 26px }
+  .gallery-plaque small { grid-column: 1/-1 }
+  .preview-studies { grid-template-columns: 1fr; gap: 24px }
+  .preview-cover p { font-size: 10px }
+  .exhibit span { display: none }
+}
+
+.gallery-plaque :is(.gallery-count,.gallery-controls,.gallery-view) { grid-row: 2; margin-top: 9px }
+.gallery-plaque .gallery-view { font: italic 500 clamp(19px,1.55vw,32px)/1.1 var(--serif); letter-spacing: -.01em; text-transform: none }
+.gallery-view span { font: 500 .8em Geist,sans-serif }
+.gallery-copy small { margin: 12px auto 0; line-height: 1.5; text-wrap: balance }
+@media (max-width: 650px) {
+  #work .chapter-heading h2:lang(fr) { font-size: 10vw }
+  .gallery-copy small { max-width: 88vw; font-size: 9px; letter-spacing: .08em }
+  .gallery-plaque .gallery-view { font-size: min(5vw,20px) }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .gallery-room { --art: min(70svh, max(46svh, calc(140svh - 300px))); padding-block: 6px }
+  #work .chapter-heading h2 { font-size: 9svh }
+  .gallery-stage { padding-block: 12px }
+  .gallery-copy div { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; column-gap: 14px }
+  .gallery-copy small { width: 100% }
+  .gallery-plaque :is(.gallery-count,.gallery-controls,.gallery-view) { margin-top: 0 }
+  .gallery-copy p { font-size: 9px }
+  .gallery-copy h3 { font-size: 30px }
+  .gallery-copy small { margin-top: 4px }
+}

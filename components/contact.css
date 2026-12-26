@@ -1,0 +1,172 @@
+#contact,.colophon {
+  --gold: #c6ab7c; --serif: "EB Garamond",Georgia,serif;
+  color: #f0e9dc; background: #090708;
+}
+#contact {
+  position: relative; isolation: isolate; text-align: center;
+}
+.invitation {
+  position: relative;
+  background: radial-gradient(ellipse 86% 50% at 50% 50%,#350b14,#21090e 50%,transparent),
+    linear-gradient(#090808,#090708);
+  display: flex; flex-direction: column; justify-content: space-evenly;
+  min-height: 100svh; padding: 5svh 0 6svh; gap: clamp(24px,4svh,64px);
+}
+.invitation-line {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+  fill: none; stroke: var(--gold); pointer-events: none; stroke-linecap: round;
+}
+.invitation-line path { stroke-dasharray: 1; transition: opacity .55s }
+.continuation { opacity: .39 }
+.invitation-halo { opacity: .53 }
+#contact h2 { font: 500 clamp(52px,min(6.1vw,9.5svh),144px)/.96 var(--serif); text-transform: none; letter-spacing: -.05em; color: #f0e9dc }
+#contact h2 i { display: block; font-weight: 500 }
+#contact .chapter-heading { gap: clamp(14px,2svh,28px) }
+#contact:lang(fr) .chapter-heading h2 { font-size: clamp(41px,min(5vw,9svh),125px) }
+.meeting {
+  container-type: size; height: clamp(260px,min(32vw,44svh),760px); position: relative; overflow: clip;
+  mask-image: linear-gradient(transparent,#000 27% 73%,transparent);
+}
+/* A travelling shadow separates the two exposures, including when reversed mid-gesture. */
+.meeting img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  mask-size: 360% 100%; mask-position: 100% 50%; mask-repeat: no-repeat;
+  transition: mask-position .78s cubic-bezier(.32,.06,.24,1), filter .55s var(--ease-smooth);
+}
+.meeting .offering { mask-image: linear-gradient(102deg,transparent 53%,black 70%) }
+.meeting .handshake { mask-image: linear-gradient(102deg,black 30%,transparent 47%) }
+#contact[data-writing=true] .meeting img { mask-position: 0% 50%; transition-duration: 1.1s,.55s }
+@media (prefers-reduced-motion: no-preference) {
+  #contact.awaiting:not(:focus-within) .invitation-line { opacity: 0 }
+  #contact.awaiting:not(:focus-within) :is(.chapter-heading,.invitation-copy,.meeting) { opacity: 0 }
+}
+.invitation-copy .studio-body { margin: 0 auto 1.25em; padding-inline: 5vw; max-width: none; text-wrap: balance; font-size: clamp(16px,1.23vw,25px) }
+.contact-actions { display: flex; justify-content: center; align-items: center; gap: clamp(28px,4vw,84px) }
+#contact :is(button,.alternative),.return-home { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; gap: .45em }
+.conversation {
+  font: 500 clamp(30px,3.15vw,70px)/1.12 var(--serif); letter-spacing: -.04em;
+  padding: .12em 0 .21em; background: linear-gradient(var(--gold),var(--gold)) left bottom/0 1px no-repeat;
+  transition: background-size .55s var(--ease-smooth);
+}
+.conversation .arrow { width: .61em; height: .61em; color: var(--gold); transition: color .55s,transform .55s var(--ease-smooth) }
+.alternative { font: 500 clamp(15px,1.14vw,23px)/1.3 Geist,sans-serif; color: #cfc3b4 }
+.alternative .arrow { width: .85em; height: .85em }
+.conversation:is(:hover,:focus-visible) { background-size: 100% 1px }
+.conversation:is(:hover,:focus-visible) .arrow { transform: translate(5px,-5px); color: #d61520 }
+#contact:has(.invitation .conversation:is(:hover,:focus-visible)) .invitation-halo { opacity: .86 }
+#contact:has(.invitation .conversation:is(:hover,:focus-visible)) .offering { filter: brightness(1.09) sepia(.08) }
+#contact a:hover,.colophon a:hover { color: var(--gold) }
+#contact :focus-visible,.colophon :focus-visible { outline: 1px solid var(--gold); outline-offset: 5px }
+
+.invitation .conversation[aria-expanded=true] .arrow { transform: rotate(135deg) }
+#letter {
+  display: grid; grid-template-rows: 0fr; visibility: hidden;
+  transition: grid-template-rows .5s var(--ease-smooth), visibility 0s .5s;
+  background: linear-gradient(#090708,#070607 55%,#090708);
+}
+#letter:not([inert]) {
+  grid-template-rows: 1fr; visibility: visible;
+  transition: grid-template-rows .74s var(--ease-smooth);
+}
+.letter-content { position: relative; min-height: 0; overflow: clip }
+.letter-content::before {
+  content: ""; display: block; width: min(86%,856px); height: 1px; margin: auto;
+  background: #c6ab7c70; transform: scaleX(0); transition: transform .5s var(--ease-smooth);
+}
+#letter:not([inert]) .letter-content::before { transform: scaleX(1); transition-duration: .74s }
+#letter form {
+  width: min(86%,856px); margin: auto; padding: clamp(32px,4vw,64px) 0 clamp(54px,6vw,100px);
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: clamp(24px,4vw,56px);
+}
+#letter form > :is(label:last-of-type,button,p) { grid-column: 1/-1 }
+#letter form button { justify-self: center }
+#letter form > :is(label,button,.reassurance) {
+  opacity: 0; translate: 0 12px;
+  transition: opacity .23s, translate .5s var(--ease-smooth), background-size .55s var(--ease-smooth);
+}
+#letter:not([inert]) form > :is(label,button,.reassurance) {
+  opacity: 1; translate: 0 0;
+  transition-duration: .48s,.48s,.55s;
+  transition-timing-function: var(--ease-smooth);
+  transition-delay: var(--delay,210ms),var(--delay,210ms),0s;
+}
+#letter label:first-of-type { --delay: 0ms }
+#letter label:nth-of-type(2) { --delay: 70ms }
+#letter label:nth-of-type(3) { --delay: 140ms }
+@media (max-width: 600px) {
+  #letter form { grid-template-columns: minmax(0,1fr) }
+}
+#contact #letter h2 { font-size: clamp(38px,4.2vw,82px); text-wrap: balance }
+#letter p { margin: .65em 0 1.75em; font: 430 clamp(16px,1.16vw,22px)/1.5 "Studio Geist",sans-serif; color: #cfc3b4 }
+#letter .reassurance { margin: .75em 0 0; font-size: clamp(15px,1.04vw,19px); color: #cdc3b5; text-wrap: balance }
+#letter label { display: block; margin-bottom: 2.2em; text-align: left; font: 500 clamp(15px,1.5vw,16px)/1.45 Geist,sans-serif; letter-spacing: .01em }
+#letter label span { margin-right: .85em; color: var(--gold); font: 500 17px var(--serif) }
+#letter :is(label input,textarea) {
+  display: block; background: transparent; width: 100%; border: 0; border-bottom: 1px solid #c6ab7c91;
+  padding: .42em 0; font: 420 clamp(18px,1.4vw,20px)/1.5 "Studio Geist",sans-serif;
+  border-radius: 0; color: inherit; resize: vertical; transition: border-color .25s; scroll-margin-block: 20svh;
+}
+#letter :is(label input,textarea):focus { border-color: var(--gold); outline: none; box-shadow: 0 1px var(--gold) }
+#letter ::placeholder { color: #b2a69d; opacity: 1 }
+#letter [role=alert] { color: #f0c6a4; font-size: 15px; display: block; margin: .55em 0; overflow-wrap: anywhere }
+#letter [role=alert] a { text-decoration: underline }
+#letter button:disabled { cursor: progress; opacity: .74 }
+.receipt { text-align: center; padding: 5svh 0 }
+.receipt img { width: 74px; margin: 0 auto 2em; animation: receipt-in .8s var(--ease-smooth) }
+@keyframes receipt-in { from { opacity: 0; transform: scale(.9) } }
+@media (prefers-reduced-motion: no-preference) {
+  .inviting .continuation { animation: draw-invitation .66s ease-in-out backwards }
+  .inviting .invitation-halo { animation: draw-invitation .95s .56s ease-in-out backwards }
+  .inviting .meeting { animation: emerge 1s .2s backwards }
+  .inviting .chapter-number { animation: emerge .6s .42s backwards }
+  .inviting .chapter-heading h2 { animation: emerge .7s .54s backwards }
+  .inviting .invitation-copy p { animation: emerge .56s .94s backwards }
+  .inviting .contact-actions { animation: emerge .55s 1.08s backwards }
+  .inviting:is(:focus-within,:has(.contact-actions:hover)) * { animation-duration: 0s; animation-delay: 0s }
+}
+@keyframes draw-invitation { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+@keyframes emerge { from { opacity: 0; translate: 0 10px } }
+
+.colophon { padding: 0 4vw; font: 420 clamp(15px,1.18vw,23px)/1.55 "Studio Geist",sans-serif; color: #cec5b9; letter-spacing: -.012em }
+.footer-info {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 4vw; align-items: start;
+  padding-block: clamp(40px,5vw,100px); border-top: 1px solid #c6ab7c36;
+}
+.footer-info p { color: #f0e9dc; font: 500 clamp(24px,2.15vw,50px)/1 var(--serif); letter-spacing: -.04em; margin-bottom: .62em }
+.footer-info nav,.footer-links { display: grid; justify-items: start }
+.footer-info a { display: inline-flex; min-height: 2.1em; align-items: center }
+.footer-info nav span { font: 500 .95em var(--serif); color: var(--gold); width: 2.2em }
+.footer-links { justify-items: end }
+.footer-email { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; column-gap: .8em }
+.footer-email button { color: var(--gold); min-height: 32px; min-width: 44px; text-align: right; font-size: .9em }
+.footer-email button:hover { text-decoration: underline; text-underline-offset: .25em }
+.return-home { color: #f0e9dc }
+.return-home .arrow { transform: rotate(-45deg); width: .9em }
+.return-home:hover .arrow { transform: translateY(-4px) rotate(-45deg) }
+.closing-mark img { display: block; width: 100%; height: auto }
+.legal { display: flex; justify-content: space-between; align-items: center; padding: 1.4vw 0 max(1.4vw,env(safe-area-inset-bottom)); font-size: clamp(12px,.95vw,18px) }
+.legal a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold); font-size: inherit }
+@media (max-width: 800px) {
+  .invitation { min-height: min(92svh,920px); padding: 46px 0; gap: 28px }
+  #contact .chapter-heading h2 { font-size: 8.5vw }
+  #contact:lang(fr) .chapter-heading h2 { font-size: 6.55vw }
+  .meeting { height: 50vw }
+  .invitation-copy .studio-body { width: min(100%,440px) }
+  .footer-info { grid-template-columns: auto auto; justify-content: space-between; gap: 28px 2vw }
+  .footer-info > div:first-child { grid-column: 1/-1 }
+  .footer-info a,.footer-email button { min-height: 44px }
+  .legal a { min-width: 36px; justify-content: center }
+}
+@media (max-width: 600px) {
+  .invitation { min-height: 0; padding-block: 68px; gap: 40px }
+  #contact:lang(fr) .chapter-heading h2 { font-size: 9.7vw; max-width: 80vw; text-wrap: balance }
+  .meeting { height: 55vw }
+  .contact-actions { flex-direction: column; gap: 14px }
+  .conversation { font-size: clamp(25px,7.5vw,40px) }
+  .footer-info { font-size: clamp(13px,3.5vw,15px) }
+  .footer-info > div:first-child { font-size: 15px }
+  .footer-links { max-width: 46vw; overflow-wrap: anywhere; text-align: right }
+  .footer-info nav { max-width: 42vw }
+  .footer-email a { font-size: clamp(13px,3.45vw,15px) }
+  .footer-info nav span { flex: none; width: 1.75em }
+}

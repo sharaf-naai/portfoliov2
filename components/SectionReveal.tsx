@@ -1,39 +1,52 @@
 "use client";
 
-import { useGSAP } from "@gsap/react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+import { useEffect } from "react";
+import { motion } from "./motion";
 
 export default function SectionReveal() {
-  useGSAP(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const hero = document.querySelector<HTMLElement>("header#home");
-    if (hero) {
-      gsap.timeline({ delay: 0.15, defaults: { ease: "power3.out" } })
-        .from(hero.querySelectorAll(".portrait, .brand, .wordmark"), {
-          y: (index) => index === 2 ? 0 : 28,
-          scale: (index) => index === 0 ? 1.06 : 1,
-          autoAlpha: 0,
-          duration: 1.1,
-          stagger: 0.16,
-        })
-        .from(hero.querySelectorAll(".hero-role, .hero-link, .edition, .scroll"), {
-          y: 20,
-          autoAlpha: 0,
-          duration: 0.65,
-          stagger: 0.08,
-        }, "-=0.5");
-    }
-    gsap.utils.toArray<HTMLElement>("main > section, footer").forEach(section => {
-      gsap.from(section, {
-        y: 24,
-        duration: 0.8,
-        ease: "power2.out",
-        scrollTrigger: { trigger: section, start: "top 88%", once: true },
-      });
+  useEffect(() => {
+    // Let the browser restore a reload instantly before enabling smooth anchor navigation.
+    document.documentElement.dataset.motion = "";
+    const reduce = matchMedia(motion.reduced);
+    const running = new Map<Element, Animation>();
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) {
+          running.get(target)?.finish();
+          continue;
+        }
+        if (running.has(target)) continue;
+        if (reduce.matches) {
+          observer.unobserve(target);
+          continue;
+        }
+        const animation = target.animate(
+          target.matches(".closing-mark")
+            ? [{ clipPath: "inset(100% 0 0)", transform: "translateY(12px)" }, { clipPath: "inset(0)", transform: "none" }]
+            : target.matches(".reveal")
+            ? [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0)" }]
+            : [{ opacity: 0, translate: "0 " + motion.parallax + "px" }, { opacity: 1, translate: "0 0" }],
+          { duration: motion.entrance, easing: motion.easing, fill: "backwards" }
+        );
+        running.set(target, animation);
+        animation.onfinish = () => {
+          running.delete(target);
+          observer.unobserve(target);
+        };
+      }
     });
-  });
+    document.querySelectorAll(".reveal, .spread h1, #studio .founder-copy")
+      .forEach(el => observer.observe(el));
+    function finish() {
+      running.forEach(animation => animation.finish());
+    }
+    reduce.addEventListener("change", finish);
+    return () => {
+      delete document.documentElement.dataset.motion;
+      reduce.removeEventListener("change", finish);
+      observer.disconnect();
+      running.forEach(animation => animation.cancel());
+    };
+  }, []);
   return null;
 }

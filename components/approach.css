@@ -1,0 +1,89 @@
+#process {
+  --gold: #c6ab7c; --serif: "EB Garamond",Georgia,serif;
+  --gap: clamp(64px,7vw,148px);
+  position: relative; isolation: isolate; color: #ece5d8; text-align: center;
+  background: linear-gradient(transparent 36svh,#100e0c 27%,#100e0c 80%,#090808);
+  padding: 6svh 0 var(--gap);
+}
+#process::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: url(/editorial/grain.svg); opacity: .055; pointer-events: none;
+}
+.seal {
+  width: clamp(58px,9svh,108px); aspect-ratio: 1; margin: auto;
+}
+.seal,.sculpture-face:not([data-ready])::after {
+  background: linear-gradient(145deg,#f2d39c,#87663c 58%,#c6ab7c);
+  mask: url(/brand/honor-standard.svg) center/contain no-repeat;
+}
+.gold-thread,.endorsement svg {
+  fill: none; stroke: var(--gold); stroke-width: 1; stroke-linecap: round;
+}
+.gold-thread { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; pointer-events: none }
+.approach-intro { width: fit-content; max-width: 88%; margin: clamp(55px,8svh,105px) auto var(--gap) }
+.approach-intro p,.chapter-phrase {
+  font: italic 500 clamp(22px,2vw,42px)/1.12 var(--serif); letter-spacing: -.026em; color: #d8cbbc;
+}
+.approach-intro p { margin-top: .75em }
+.chapters {
+  width: min(84%,1840px); margin: auto; padding: 0; list-style: none;
+  display: grid; gap: var(--gap); text-align: left;
+}
+.chapters li { display: flex; align-items: center; justify-content: space-between }
+.chapters li:nth-child(even) { flex-direction: row-reverse }
+.plate { position: relative; overflow: hidden; width: 54%; aspect-ratio: 1.46; background: #211914 }
+.plate img { object-fit: cover; object-position: center }
+.plate::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse,#21191400 42%,#10080677),url(/editorial/grain.svg);
+  background-blend-mode: multiply; opacity: .25;
+}
+.chapters li:nth-child(2) .plate { aspect-ratio: 1.25; width: 52% }
+.chapters li:nth-child(2) img { object-position: center 82% }
+.chapters li:nth-child(3) .plate { aspect-ratio: 1.62; width: 56% }
+.chapters li:last-child .plate { aspect-ratio: 1.32 }
+.chapter-copy { width: 37%; max-width: 54ch }
+.chapters li:nth-child(2) .chapter-copy { padding-bottom: 3vw }
+.chapters li:last-child .chapter-copy { padding-top: 2vw }
+.chapter-copy span {
+  display: block; font: 500 clamp(64px,7.3vw,155px)/.84 var(--serif);
+  color: #c6ab7c99; letter-spacing: -.06em;
+}
+.chapter-copy h3 { margin: .23em 0 .18em; font: 500 clamp(40px,4.5vw,94px)/1 var(--serif); letter-spacing: -.05em }
+.chapter-phrase { text-wrap: balance }
+.chapter-copy .studio-body { margin: 1.3em 0 1.65em; color: #d4cbbf; font-size: clamp(16px,1.18vw,22px) }
+.chapter-copy .studio-label { font-size: clamp(10px,.74vw,15px); letter-spacing: .135em; text-wrap: balance }
+.endorsement { margin: calc(var(--gap) * 1.3) auto 0 }
+.endorsement p { width: fit-content; margin: auto; font: 500 clamp(25px,3.3vw,66px)/1.08 var(--serif); letter-spacing: -.035em }
+.endorsement i { color: var(--gold) }
+.endorsement svg { display: block; width: clamp(174px,18vw,320px); margin: 24px auto 0; stroke-width: 1.75 }
+.endorsement path { stroke-dasharray: 1 }
+@media (max-width: 1000px) {
+  .chapters { width: 88% }
+  .chapters li:nth-child(3) .plate { width: 54% }
+  .chapter-copy { width: 39% }
+  .chapters .plate { min-height: 34vw }
+}
+@media (max-width: 800px) {
+  #process .chapter-heading h2 { font-size: 11vw }
+  .chapters { width: 84%; margin-left: 10% }
+  .chapters li,.chapters li:nth-child(even) { display: grid; gap: 25px }
+  #process .plate { width: 100%; min-height: 0 }
+  #process .chapter-copy { width: 100%; padding: 0; max-width: none }
+  .chapter-copy span { float: left; margin-right: .32em; font-size: 49px }
+  .chapter-copy h3 { margin: 0 0 .35em; font-size: clamp(36px,9vw,54px) }
+  .chapter-phrase { clear: both; font-size: 21px }
+  .chapter-copy .studio-body { margin: 1em 0 1.3em }
+  .endorsement p { font-size: clamp(20px,5.9vw,36px); max-width: 84% }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion] #process { margin-top: -36svh; pointer-events: none }
+  html[data-motion] #process::before { mask-image: linear-gradient(transparent,#000 36svh) }
+  html[data-motion] .gold-thread { visibility: hidden }
+  html[data-motion] #process :is(.chapters,.endorsement) { pointer-events: auto }
+  html[data-motion] .seal { visibility: hidden }
+  html[data-motion] .approach-intro { opacity: var(--open,0); translate: 0 calc((1 - var(--open,0)) * 14px) }
+  @media (min-width: 801px) and (pointer: fine) {
+    .plate img { height: calc(100% + 32px) !important; top: -16px !important }
+  }
+}
