@@ -6,12 +6,12 @@ export function atelierTransition(room: HTMLElement) {
   const intro = studio.querySelector<HTMLElement>(".atelier")!;
   // Both sticky tracks share one viewport of native travel, keeping the anchors in flow.
   const track = studio.querySelector<HTMLElement>(".studio-track")!;
-  studio.parentElement!.style.setProperty("--passage", "100svh");
   const advance = scrollMotion();
   let start = 0, length = 1, width = 1, height = 1, mid = 0, w = 1, h = 1;
   let overflow = 0, lift = 0, last = -1;
 
-  function measure(artWidth: number, artHeight: number, box: DOMRect) {
+  function measure(artWidth: number, artHeight: number, box: DOMRect, mobile: boolean) {
+    studio.parentElement!.style.setProperty("--passage", mobile ? "0px" : "100svh");
     const bounds = room.getBoundingClientRect();
     length = -parseFloat(getComputedStyle(track).marginTop);
     start = studio.getBoundingClientRect().top + window.scrollY - length;
@@ -26,14 +26,15 @@ export function atelierTransition(room: HTMLElement) {
 
   function update(reduced: boolean, dt: number) {
     // Let short screens scroll through the full plaque before approaching the frame.
-    const offset = Math.min(overflow, Math.max(0, window.scrollY - start + overflow));
+    const offset = length ? Math.min(overflow, Math.max(0, window.scrollY - start + overflow)) : 0;
     if (offset !== lift) {
       lift = offset;
       room.style.top = -lift + "px";
     }
-    const position = (window.scrollY - start) / length;
+    const position = length ? (window.scrollY - start) / length : 1;
+    reduced ||= !length;
     const { rendered: p, moving } = advance(position, dt, reduced || position <= 0);
-    const retreat = ease(.05, .33, p);
+    const retreat = length ? ease(.05, .33, p) : 0;
     if (last !== p) {
       last = p;
       room.style.setProperty("--stay", String(1 - retreat));

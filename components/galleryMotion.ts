@@ -10,6 +10,7 @@ export function mountGallery(section: HTMLElement, works: ReturnType<typeof exhi
   const buttons = Array.from(stage.querySelectorAll("button"));
   const transition = haloTransition(section, stage);
   const atelier = atelierTransition(transition.room);
+  const mobile = matchMedia(settings.mobile);
   const motion = matchMedia(settings.reduced);
   const events = new AbortController();
   const { signal } = events;
@@ -136,8 +137,8 @@ export function mountGallery(section: HTMLElement, works: ReturnType<typeof exhi
     const box = stage.getBoundingClientRect();
     const styles = getComputedStyle(buttons[0]);
     const w = parseFloat(styles.width), h = parseFloat(styles.height);
-    atelier.measure(w, h, box);
-    transition.measure(w, h, box);
+    atelier.measure(w, h, box, mobile.matches);
+    transition.measure(w, h, box, mobile.matches);
     if (width !== w || height !== h || measuredWidth !== box.width || measuredHeight !== box.height || !pixelRatio) {
       width = w;
       height = h;
@@ -204,11 +205,12 @@ export function mountGallery(section: HTMLElement, works: ReturnType<typeof exhi
     } else interact();
   }, { signal });
   function onScroll() {
-    if (visible || !atelier.finished()) wake();
+    if (!mobile.matches && (visible || !atelier.finished())) wake();
   }
   window.addEventListener("scroll", onScroll, { signal, passive: true });
   window.addEventListener("resize", resize, { signal });
   document.fonts.addEventListener("loadingdone", resize, { signal });
+  mobile.addEventListener("change", resize, { signal });
   motion.addEventListener("change", resize, { signal });
   resize();
 

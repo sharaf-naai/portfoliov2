@@ -113,7 +113,7 @@
   .discipline-work h4 { margin-bottom: .6em }
   .discipline-nav button { padding-top: .4em }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 800px), (pointer: coarse), (prefers-reduced-motion: reduce) {
   .signature-thread { display: none }
   #services::before,.discipline-nav::before { transition: none }
 }

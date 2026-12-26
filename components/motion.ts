@@ -1,4 +1,8 @@
+const mobile = "(max-width: 800px), (pointer: coarse)";
+
 export const motion = {
+  mobile,
+  skipTransitions: `${mobile}, (prefers-reduced-motion: reduce)`,
   reduced: "(prefers-reduced-motion: reduce)",
   damping: 13,
   velocityFilter: 10,

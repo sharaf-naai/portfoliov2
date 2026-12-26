@@ -1,5 +1,6 @@
 "use client";
 
+import { motion as settings } from "./motion";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { canvasRenderer, crop, cropStyle, loadFace, renderer } from "./portraitBrush";
@@ -17,8 +18,9 @@ export default function HelmetPortrait({ fr }: { fr: boolean }) {
 
   useEffect(() => {
     const button = target.current!;
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    let opening = !motion.matches;
+    const motion = matchMedia(settings.reduced);
+    const mobile = matchMedia(settings.mobile);
+    let opening = !motion.matches && !mobile.matches;
     try {
       if (oncePerSession && sessionStorage.getItem(sessionKey)) opening = false;
     } catch { /* Storage is optional. */ }
@@ -202,6 +204,7 @@ export default function HelmetPortrait({ fr }: { fr: boolean }) {
     button.addEventListener("click", toggle);
     button.addEventListener("keydown", key);
     button.addEventListener("blur", blur);
+    mobile.addEventListener("change", restore);
     motion.addEventListener("change", restore);
     return () => {
       disposed = true;
@@ -220,6 +223,7 @@ export default function HelmetPortrait({ fr }: { fr: boolean }) {
       button.removeEventListener("click", toggle);
       button.removeEventListener("keydown", key);
       button.removeEventListener("blur", blur);
+      mobile.removeEventListener("change", restore);
       motion.removeEventListener("change", restore);
       output?.canvas.removeEventListener("webglcontextlost", fallback);
       output?.dispose();

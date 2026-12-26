@@ -27,7 +27,7 @@ function traceInvitation(section: HTMLElement) {
   const size = new ResizeObserver(measure);
   for (const el of [invitation,signature,photo]) size.observe(el);
   measure();
-  const reduced = matchMedia(motion.reduced);
+  const reduced = matchMedia(motion.skipTransitions);
   let waiting = true;
   function reveal(animate: boolean) {
     if (!waiting) return;
@@ -84,7 +84,7 @@ export default function Contact({ fr, arrow, mark }: Props) {
       const top = last.offsetParent.getBoundingClientRect().top;
       const bottom = Math.min(top + last.offsetTop + last.offsetHeight + 16, top + (viewport?.height ?? innerHeight));
       const overflow = bottom - (viewport ? viewport.offsetTop + viewport.height : innerHeight);
-      if (overflow > 0) window.scrollBy({ top: overflow, behavior: matchMedia(motion.reduced).matches ? "instant" : "smooth" });
+      if (overflow > 0) window.scrollBy({ top: overflow, behavior: matchMedia(motion.skipTransitions).matches ? "instant" : "smooth" });
     }
     if (!viewport) return;
     let frame = 0;

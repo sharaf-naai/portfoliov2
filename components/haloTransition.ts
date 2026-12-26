@@ -17,9 +17,11 @@ export function haloTransition(section: HTMLElement, stage: HTMLElement) {
   let scale = 1, lastProgress = -1, lastReduced = false, type = 0;
   let across = 0, stageTop = 0, stageHeight = 0;
 
-  function measure(w: number, h: number, stageBounds: DOMRect) {
+  function measure(w: number, h: number, stageBounds: DOMRect, mobile: boolean) {
     lastProgress = -1;
-    distance = home.getBoundingClientRect().height;
+    distance = mobile ? 0 : home.getBoundingClientRect().height;
+    section.style.setProperty("--travel", distance + "px");
+    if (mobile) return;
     across = stageBounds.width;
     stageTop = stageBounds.top - room.getBoundingClientRect().top;
     stageHeight = stageBounds.height;
@@ -52,13 +54,13 @@ export function haloTransition(section: HTMLElement, stage: HTMLElement) {
     gilt.addColorStop(.82, "#947448");
     gilt.addColorStop(1, "#d2b382");
     pen.strokeStyle = gilt;
-    section.style.setProperty("--travel", distance + "px");
   }
 
   function update(reduced: boolean, dt: number) {
-    const position = window.scrollY / distance;
+    const position = distance ? window.scrollY / distance : 1;
     const { rendered: p, moving } = advance(position, dt, reduced || position >= 1);
-    const fade = ease(.15, .41, p);
+    const departure = distance ? p : 0;
+    const fade = ease(.15, .41, departure);
     const open = ease(.7, .95, p);
     const reveal = ease(.32, .73, p);
     const zoom = reduced ? 1 : 1 + .08 * (1 - ease(.36, .7, p));
@@ -80,15 +82,15 @@ export function haloTransition(section: HTMLElement, stage: HTMLElement) {
     lastProgress = p;
     lastReduced = reduced;
     const drift = ease(.3, .7, p);
-    const leave = reduced ? ease(.32, .76, p) : ease(.22, .69, p);
+    const leave = reduced ? ease(.32, .76, departure) : ease(.22, .69, departure);
     scale = reduced ? 1 : 1 - .1 * fade;
     hero.style.setProperty("--portrait", String(1 - leave));
     hero.style.setProperty("--scale", String(scale));
-    hero.style.setProperty("--support", String(1 - ease(0, .2, p)));
-    hero.style.setProperty("--word", String(1 - ease(.035, .36, p)));
-    hero.style.setProperty("--drop", reduced ? "0px" : 4 * ease(0, .35, p) + "svh");
-    hero.style.setProperty("--ring", String(reduced ? 1 : 1 - ease(.1, .15, p)));
-    if (hero.inert !== (p >= .24)) hero.inert = p >= .24;
+    hero.style.setProperty("--support", String(1 - ease(0, .2, departure)));
+    hero.style.setProperty("--word", String(1 - ease(.035, .36, departure)));
+    hero.style.setProperty("--drop", reduced ? "0px" : 4 * ease(0, .35, departure) + "svh");
+    hero.style.setProperty("--ring", String(reduced ? 1 : 1 - ease(.1, .15, departure)));
+    if (hero.inert !== (departure >= .24)) hero.inert = departure >= .24;
     hero.toggleAttribute("data-away", leave === 1);
     if (room.inert !== (p < .95)) room.inert = p < .95;
     stage.style.setProperty("--zoom", String(zoom));

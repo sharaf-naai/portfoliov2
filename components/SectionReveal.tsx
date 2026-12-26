@@ -7,7 +7,7 @@ export default function SectionReveal() {
   useEffect(() => {
     // Let the browser restore a reload instantly before enabling smooth anchor navigation.
     document.documentElement.dataset.motion = "";
-    const reduce = matchMedia(motion.reduced);
+    const reduce = matchMedia(motion.skipTransitions);
     const running = new Map<Element, Animation>();
     const observer = new IntersectionObserver(entries => {
       for (const { target, isIntersecting } of entries) {

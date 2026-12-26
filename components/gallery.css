@@ -7,6 +7,9 @@ main:has(#work) { background: #090808 }
 @media (max-width: 800px), (max-height: 540px) {
   #work { --exploration: 75svh }
 }
+@media (max-width: 800px), (pointer: coarse) {
+  #work { --exploration: 0px }
+}
 #work { overflow-anchor: none; display: flow-root; position: relative; --serif: "EB Garamond",Georgia,serif; --gold: #c6ab7c; font: 500 clamp(11px,.85vw,16px)/1.4 Geist,sans-serif; letter-spacing: .12em; transition: --tint 1.15s, --shadow 1.15s }
 .gallery-track { margin-bottom: calc(-1 * var(--passage,0px)); margin-top: calc(-1 * var(--travel,0px)); pointer-events: none }
 .gallery-track::after { content: ""; display: block; height: calc(var(--travel,0px) + var(--exploration) + var(--passage,0px)) }

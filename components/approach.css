@@ -76,7 +76,7 @@
   .chapter-copy .studio-body { margin: 1em 0 1.3em }
   .endorsement p { font-size: clamp(20px,5.9vw,36px); max-width: 84% }
 }
-@media (prefers-reduced-motion: no-preference) {
+@media (width > 800px) and (not (pointer: coarse)) and (prefers-reduced-motion: no-preference) {
   html[data-motion] #process { margin-top: -36svh; pointer-events: none }
   html[data-motion] #process::before { mask-image: linear-gradient(transparent,#000 36svh) }
   html[data-motion] .gold-thread { visibility: hidden }

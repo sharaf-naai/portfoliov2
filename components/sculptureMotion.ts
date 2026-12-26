@@ -13,7 +13,7 @@ export function mountSculpture(section: HTMLElement, select: (index: number) => 
   const path = thread.querySelector("path")!;
   const axis = thread.querySelectorAll("path")[1];
   const heading = section.querySelector<HTMLElement>(".chapter-heading")!;
-  const reduce = matchMedia(motion.reduced);
+  const reduce = matchMedia(motion.skipTransitions);
   const approach = approachMotion(reduce);
   let reading = false, distance = 0, scale = 1, bottom = 0;
   const seal = sealMotion();
