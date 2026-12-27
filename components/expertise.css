@@ -53,7 +53,7 @@
 .discipline-work { width: 82%; justify-self: end }
 .discipline-copy > .studio-label { display: block }
 .discipline-work h4 { margin: 0 0 1.4em }
-.discipline-work ul { font-size: clamp(15px,1.14vw,22px); color: #ded5c8; list-style: none; margin: 0; padding: 0 }
+.discipline-work ul { font-size: clamp(16px,1.23vw,24px); color: #ded5c8; list-style: none; margin: 0; padding: 0 }
 .discipline-work li { padding: .45em 0; border-bottom: 1px solid #c6ab7c2b }
 .discipline-nav { display: grid; grid-template-columns: repeat(4,1fr); position: relative; border-top: 1px solid #c6ab7c42; opacity: calc(var(--entry,1) * var(--stay,1)) }
 .discipline-nav::before {
@@ -71,7 +71,7 @@
 @media (max-width: 1100px) {
   #services { padding-inline: 4vw }
   .discipline-work { min-width: 92% }
-  .discipline-work ul { font-size: 14px }
+  .discipline-work ul { font-size: 15px }
 }
 @media (max-aspect-ratio: 1/1), (max-width: 800px) {
   #services { --size: min(75vw,47svh); padding: 4svh 6vw; gap: 3svh }
@@ -89,7 +89,7 @@
   .discipline-copy h3,.discipline-copy h3:lang(fr) { font-size: 9.3vw; margin: .22em auto .34em }
   .discipline-copy .studio-body { max-width: 42ch; margin: auto; text-wrap: balance; line-height: 1.48 }
   .discipline-work h4 { margin-bottom: .65em; font-size: 10px }
-  .discipline-work ul { display: flex; justify-content: center; flex-wrap: wrap; margin: auto; font-size: 13px }
+  .discipline-work ul { display: flex; justify-content: center; flex-wrap: wrap; margin: auto; font-size: 14px }
   .discipline-work li { border: none; padding: 0 .6em; line-height: 1.8 }
   .discipline-nav button { align-self: start; padding-inline: 0; font-size: clamp(12px,3.6vw,18px); overflow-wrap: anywhere }
   .discipline-nav:lang(fr) button { font-size: 3.25vw }

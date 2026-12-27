@@ -17,11 +17,9 @@ export function haloTransition(section: HTMLElement, stage: HTMLElement) {
   let scale = 1, lastProgress = -1, lastReduced = false, type = 0;
   let across = 0, stageTop = 0, stageHeight = 0;
 
-  function measure(w: number, h: number, stageBounds: DOMRect, mobile: boolean) {
+  function measure(w: number, h: number, stageBounds: DOMRect) {
     lastProgress = -1;
-    distance = mobile ? 0 : home.getBoundingClientRect().height;
-    section.style.setProperty("--travel", distance + "px");
-    if (mobile) return;
+    distance = home.getBoundingClientRect().height;
     across = stageBounds.width;
     stageTop = stageBounds.top - room.getBoundingClientRect().top;
     stageHeight = stageBounds.height;
@@ -37,6 +35,7 @@ export function haloTransition(section: HTMLElement, stage: HTMLElement) {
     const projection = cameraDistance / (cameraDistance - front);
     width = w * (1 + rimWidth) * projection;
     height = (h + w * rimWidth) * projection;
+    section.style.setProperty("--travel", distance + "px");
     // Only allocate the area swept by the ring, in the same CSS coordinates as the mask.
     const size = Math.ceil(Math.max(diameter, width) + 24);
     const top = Math.floor(Math.min(cy, mid) - Math.max(diameter, height) / 2 - 8);
@@ -57,12 +56,12 @@ export function haloTransition(section: HTMLElement, stage: HTMLElement) {
   }
 
   function update(reduced: boolean, dt: number) {
-    const position = distance ? window.scrollY / distance : 1;
+    const position = window.scrollY >= distance - .5 ? 1 : window.scrollY / distance;
     const { rendered: p, moving } = advance(position, dt, reduced || position >= 1);
     const departure = distance ? p : 0;
     const fade = ease(.15, .41, departure);
     const open = ease(.7, .95, p);
-    const reveal = ease(.32, .73, p);
+    const reveal = ease(.23, .64, p);
     const zoom = reduced ? 1 : 1 + .08 * (1 - ease(.36, .7, p));
     const goal = reduced ? ease(.42, .8, p) : ease(.7, .88, p);
     const duration = goal > type ? motion.entrance : motion.exit;
@@ -82,7 +81,7 @@ export function haloTransition(section: HTMLElement, stage: HTMLElement) {
     lastProgress = p;
     lastReduced = reduced;
     const drift = ease(.3, .7, p);
-    const leave = reduced ? ease(.32, .76, departure) : ease(.22, .69, departure);
+    const leave = reduced ? ease(.32, .76, departure) : ease(.33, .75, departure);
     scale = reduced ? 1 : 1 - .1 * fade;
     hero.style.setProperty("--portrait", String(1 - leave));
     hero.style.setProperty("--scale", String(scale));
@@ -95,7 +94,7 @@ export function haloTransition(section: HTMLElement, stage: HTMLElement) {
     if (room.inert !== (p < .95)) room.inert = p < .95;
     stage.style.setProperty("--zoom", String(zoom));
     stage.style.setProperty("--open", String(reduced ? ease(.42,.8,p) : open));
-    room.style.setProperty("--ambient", String(reduced ? ease(.42,.8,p) : ease(.29,.78,p)));
+    room.style.setProperty("--ambient", String(reduced ? ease(.42,.8,p) : ease(.19,.68,p)));
     stage.style.setProperty("--reveal", String(reduced ? ease(.42,.8,p) : reveal));
 
     const morphing = !reduced && p > .1 && p < .89;

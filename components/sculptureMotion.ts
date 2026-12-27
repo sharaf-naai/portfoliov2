@@ -95,13 +95,13 @@ export function mountSculpture(section: HTMLElement, select: (index: number) => 
       if (Math.min(previousExit,exit)<.55) dirty = true;
       previousExit = exit;
       const pull = ease(.36,.96,exit);
-      const stay = 1-ease(.06,.46,exit);
+      const stay = 1-ease(.12,.57,exit);
       section.style.setProperty("--stay",String(stay));
       section.toggleAttribute("data-sealed",stay === 0);
       nav.inert = stay === 0;
       face.style.transform = exit ? `translateY(${distance*pull}px) scale(${1+(scale-1)*pull})` : "";
       face.style.filter = exit ? `drop-shadow(0 ${ease(.22,.52,exit)*4}px 4px #000c)` : "";
-      approach.root.style.setProperty("--open",String(ease(.60,.94,exit)));
+      approach.root.style.setProperty("--open",String(ease(.42,.87,exit)));
     }
     if (reading && approach.update(dt,reduced,exit)) wake();
     if (!visible) return;

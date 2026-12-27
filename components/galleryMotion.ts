@@ -10,7 +10,6 @@ export function mountGallery(section: HTMLElement, works: ReturnType<typeof exhi
   const buttons = Array.from(stage.querySelectorAll("button"));
   const transition = haloTransition(section, stage);
   const atelier = atelierTransition(transition.room);
-  const mobile = matchMedia(settings.mobile);
   const motion = matchMedia(settings.reduced);
   const events = new AbortController();
   const { signal } = events;
@@ -69,10 +68,10 @@ export function mountGallery(section: HTMLElement, works: ReturnType<typeof exhi
       scene?.pause();
     }
     progress = available ? p : 0;
-    if (!visible || document.hidden) return;
-    if (p >= .22 && !loaded && !motion.matches) loadScene();
-    const warming = prepare && p < .32;
-    if (p < .32 && !warming) return;
+    if (!visible || document.hidden || atelier.finished()) return;
+    if (p >= .14 && !loaded && !motion.matches) loadScene();
+    const warming = prepare && p < .23;
+    if (p < .23 && !warming) return;
     prepare = false;
     // A static WebGL canvas can scroll with the document without another draw.
     const sceneProgress = Math.min(.95, p) + retreat;
@@ -137,8 +136,8 @@ export function mountGallery(section: HTMLElement, works: ReturnType<typeof exhi
     const box = stage.getBoundingClientRect();
     const styles = getComputedStyle(buttons[0]);
     const w = parseFloat(styles.width), h = parseFloat(styles.height);
-    atelier.measure(w, h, box, mobile.matches);
-    transition.measure(w, h, box, mobile.matches);
+    atelier.measure(w, h, box);
+    transition.measure(w, h, box);
     if (width !== w || height !== h || measuredWidth !== box.width || measuredHeight !== box.height || !pixelRatio) {
       width = w;
       height = h;
@@ -189,6 +188,7 @@ export function mountGallery(section: HTMLElement, works: ReturnType<typeof exhi
   warm();
 
   const sizing = new ResizeObserver(resize);
+  sizing.observe(section);
   sizing.observe(atelier.intro);
   sizing.observe(stage);
   sizing.observe(transition.home);
@@ -205,12 +205,10 @@ export function mountGallery(section: HTMLElement, works: ReturnType<typeof exhi
     } else interact();
   }, { signal });
   function onScroll() {
-    if (!mobile.matches && (visible || !atelier.finished())) wake();
+    if (!atelier.finished()) wake();
   }
   window.addEventListener("scroll", onScroll, { signal, passive: true });
-  window.addEventListener("resize", resize, { signal });
   document.fonts.addEventListener("loadingdone", resize, { signal });
-  mobile.addEventListener("change", resize, { signal });
   motion.addEventListener("change", resize, { signal });
   resize();
 
@@ -253,7 +251,11 @@ export function mountGallery(section: HTMLElement, works: ReturnType<typeof exhi
     }
     interact();
   }, { signal });
-  stage.addEventListener("pointerleave", () => { hover = -1; interact(); }, { signal });
+  stage.addEventListener("pointerleave", () => {
+    if (hover < 0) return;
+    hover = -1;
+    interact();
+  }, { signal });
 
   function release(event: PointerEvent) {
     if (pointer !== event.pointerId) return;

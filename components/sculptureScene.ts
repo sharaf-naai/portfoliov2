@@ -10,7 +10,7 @@ function blueprint() {
   pen.translate(18,18);
   pen.strokeStyle = pen.fillStyle = "#d9bc87";
   pen.lineWidth = .26;
-  pen.globalAlpha = .67;
+  pen.globalAlpha = .79;
   for (const x of [2,9,41,60,79,111,118]) { pen.moveTo(x,-12); pen.lineTo(x,132); }
   for (const y of [6,16,42,50,64,92,102,115]) { pen.moveTo(-12,y); pen.lineTo(132,y); }
   pen.stroke();
@@ -119,10 +119,10 @@ const fragmentShader = `
     // Cross sections at the terminal and the two ends of the web (SVG y = 16, 42, 64).
     vec3 cuts=abs(60.-point.y-vec3(16.,42.,64.));
     float section=1.-smoothstep(0.,max(.001,fwidth(point.y)),min(cuts.x,min(cuts.y,cuts.z)));
-    graphite=mix(graphite,vec3(.81,.82,.82),max(section*.38,wire*(.15+.2*side)));
+    graphite=mix(graphite,vec3(.81,.82,.82),max(section*.43,wire*(.19+.22*side)));
     vec3 gold=vec3(.82,.65,.41);
     vec4 weights=mix(leading,trailing,smoothstep(-.42,.42,p.x-.31*p.y));
-    vec3 color=ivory*weights.x+gold*(.39+.21*diffuse)*weights.y+graphite*weights.z+metal*weights.w;
+    vec3 color=ivory*weights.x+gold*(.43+.23*diffuse)*weights.y+graphite*weights.z+metal*weights.w;
     float sheen=(.46*panel+.26*ceiling)*(1.-press);
     vec3 foil=gold*(.83+.29*p.y-.16*p.x+.15*brush+.065*grit+sheen);
     foil+=bevel*(diffuse-.24)*.42+grain*.024;
@@ -212,7 +212,7 @@ export function createSculpture(stage: HTMLElement, svg: string) {
       const graphite = (w[2]+w[6])*.5;
       edges.position.z = uniforms.split.value;
       edges.material.color.copy(brass).lerp(silver,graphite);
-      edges.material.opacity = Math.max(w[1],construction,graphite*.84)*free;
+      edges.material.opacity = Math.max(w[1],construction,graphite*.94)*free;
       edges.visible = edges.material.opacity > 0;
       guides.visible = guides.material.opacity > 0;
       renderer.render(scene,camera);

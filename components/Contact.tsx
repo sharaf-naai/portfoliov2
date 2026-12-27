@@ -41,13 +41,10 @@ function traceInvitation(section: HTMLElement) {
       reveal(false);
       section.classList.remove("inviting");
       observer.disconnect();
-    } else if (entry.intersectionRatio >= .28) {
+    } else {
       reveal(true);
-    } else if (waiting) {
-      const signing = signature.getAnimations({ subtree: true });
-      Promise.allSettled(signing.map(a => a.finished)).then(() => reveal(true));
     }
-  }, { threshold: [0,.28,.7] });
+  }, { threshold: [0,.7] });
   if (!reduced.matches) section.classList.add("awaiting");
   observer.observe(invitation);
   return () => {
@@ -84,7 +81,7 @@ export default function Contact({ fr, arrow, mark }: Props) {
       const top = last.offsetParent.getBoundingClientRect().top;
       const bottom = Math.min(top + last.offsetTop + last.offsetHeight + 16, top + (viewport?.height ?? innerHeight));
       const overflow = bottom - (viewport ? viewport.offsetTop + viewport.height : innerHeight);
-      if (overflow > 0) window.scrollBy({ top: overflow, behavior: matchMedia(motion.skipTransitions).matches ? "instant" : "smooth" });
+      if (overflow > 0) window.scrollBy({ top: overflow, behavior: matchMedia(motion.reduced).matches ? "instant" : "smooth" });
     }
     if (!viewport) return;
     let frame = 0;
@@ -221,6 +218,7 @@ export default function Contact({ fr, arrow, mark }: Props) {
 
 export function FooterEmail({ fr }: { fr: boolean }) {
   const link = useRef<HTMLAnchorElement>(null);
+  const [name, domain] = studio.email.split("@");
   const [feedback, setFeedback] = useState("");
   useEffect(() => {
     if (!feedback) return;
@@ -240,7 +238,7 @@ export function FooterEmail({ fr }: { fr: boolean }) {
 
   return (
     <div className="footer-email">
-      <a ref={link} href={`mailto:${studio.email}`}>{studio.email}</a>
+      <a ref={link} href={`mailto:${studio.email}`}>{name}<wbr />@{domain}</a>
       <button type="button" onClick={copy} aria-label={fr ? "Copier l’adresse e-mail" : "Copy email address"}>
         <span role="status">{feedback || (fr ? "Copier" : "Copy")}</span>
       </button>

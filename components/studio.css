@@ -34,8 +34,8 @@
 .studio-statement,.principles strong { font: 500 clamp(36px,3.65vw,86px)/1.03 var(--serif); letter-spacing: -.042em }
 .studio-statement { text-wrap: balance; margin-bottom: .64em }
 .studio-statement i { display: block; max-width: 11em; color: #d8c9b1 }
-.studio-body { display: block; font: 415 clamp(14px,1.06vw,20px)/1.64 "Studio Geist",sans-serif; letter-spacing: -.012em; max-width: 57ch; color: #d2c9bb; text-wrap: pretty }
-.philosophy .studio-body,.founder-copy .studio-body { font-size: clamp(15px,1.16vw,22px); color: #ddd4c7 }
+.studio-body { display: block; font: 415 clamp(16px,1.16vw,22px)/1.64 "Studio Geist",sans-serif; letter-spacing: -.012em; max-width: 57ch; color: #d2c9bb; text-wrap: pretty }
+.philosophy .studio-body,.founder-copy .studio-body { font-size: clamp(16px,1.25vw,24px); color: #ddd4c7 }
 .studio-body + .studio-body { margin-top: 1em }
 .studio-label { font: 500 clamp(11px,.82vw,16px)/1.45 Geist,sans-serif; color: var(--gold); letter-spacing: .18em; text-transform: uppercase }
 .principles,.studio-founder {
@@ -73,7 +73,7 @@
   .atelier::after { background: linear-gradient(#100e0da8,transparent 30%,#100e0d 68%) }
   #studio .atelier .chapter-heading { justify-self: center }
   .studio-statement { font-size: clamp(30px,6.7vw,54px) }
-  .studio-body { font-size: clamp(14px,2vw,18px) }
+  .studio-body { font-size: clamp(16px,2vw,18px) }
   .studies { aspect-ratio: .75 }
   .principle-list { --lines: 4lh }
   .principles { gap: 6% }
@@ -91,8 +91,8 @@
 @media (max-height: 740px) and (orientation: portrait) {
   .atelier::after { background: linear-gradient(#100e0da8,transparent 24%,#100e0dcc 39%,#100e0d 61%) }
 }
-@media (max-width: 1150px) and (orientation: landscape) {
-  .philosophy .studio-body { max-width: 41vw }
+@media (orientation: landscape) {
+  .philosophy .studio-body { max-width: min(57ch,36vw) }
 }
 @media (max-height: 600px) and (orientation: landscape) {
   .atelier { gap: 14px; padding: 5svh 5vw }

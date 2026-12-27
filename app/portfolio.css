@@ -319,9 +319,7 @@ h3 { font-size: clamp(25px,2.35vw,44px); letter-spacing: -.055em }
 .study-end { flex-wrap: wrap }
 
 /* The hero and gallery retain their original anchor positions in document flow. */
-@media (width > 800px) and (not (pointer: coarse)) {
-  html[data-motion] #home .hero-layer:not([data-away]) { position: fixed; inset: 0 0 auto; height: var(--travel) }
-}
+html[data-motion] #home .hero-layer:not([data-away]) { position: fixed; inset: 0 0 auto; height: var(--travel) }
 .hero-layer[data-away] { visibility: hidden }
 .hero-layer .portrait { opacity: var(--portrait,1); scale: var(--scale,1) }
 .hero-layer .halo { opacity: calc(.15 * var(--glory) * var(--ring,1)) }

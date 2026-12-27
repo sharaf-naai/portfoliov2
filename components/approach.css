@@ -26,7 +26,7 @@
 }
 .approach-intro p { margin-top: .75em }
 .chapters {
-  width: min(84%,1840px); margin: auto; padding: 0; list-style: none;
+  width: min(88%,1930px); margin: auto; padding: 0; list-style: none;
   display: grid; gap: var(--gap); text-align: left;
 }
 .chapters li { display: flex; align-items: center; justify-content: space-between }
@@ -51,8 +51,8 @@
 }
 .chapter-copy h3 { margin: .23em 0 .18em; font: 500 clamp(40px,4.5vw,94px)/1 var(--serif); letter-spacing: -.05em }
 .chapter-phrase { text-wrap: balance }
-.chapter-copy .studio-body { margin: 1.3em 0 1.65em; color: #d4cbbf; font-size: clamp(16px,1.18vw,22px) }
-.chapter-copy .studio-label { font-size: clamp(10px,.74vw,15px); letter-spacing: .135em; text-wrap: balance }
+.chapter-copy .studio-body { margin: 1.3em 0 1.65em; color: #d4cbbf; font-size: clamp(17px,1.28vw,24px) }
+.chapter-copy .studio-label { font-size: clamp(11px,.8vw,16px); letter-spacing: .135em; text-wrap: balance }
 .endorsement { margin: calc(var(--gap) * 1.3) auto 0 }
 .endorsement p { width: fit-content; margin: auto; font: 500 clamp(25px,3.3vw,66px)/1.08 var(--serif); letter-spacing: -.035em }
 .endorsement i { color: var(--gold) }
@@ -66,7 +66,7 @@
 }
 @media (max-width: 800px) {
   #process .chapter-heading h2 { font-size: 11vw }
-  .chapters { width: 84%; margin-left: 10% }
+  .chapters { width: 89%; margin-left: 8% }
   .chapters li,.chapters li:nth-child(even) { display: grid; gap: 25px }
   #process .plate { width: 100%; min-height: 0 }
   #process .chapter-copy { width: 100%; padding: 0; max-width: none }
