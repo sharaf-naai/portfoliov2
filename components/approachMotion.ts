@@ -9,6 +9,7 @@ export function approachMotion(reduce: MediaQueryList) {
   const path = thread.querySelector("path")!;
   const signature = root.querySelector<SVGSVGElement>(".endorsement svg")!;
   const chapters = [...root.querySelectorAll("li")];
+  const compact = matchMedia(motion.compact);
   const desktop = matchMedia("(min-width: 801px) and (pointer: fine)");
   const plates = chapters.map(row => ({ image: row.querySelector("img")!, mid: 0, height: 0 }));
   const running = new Map<Element, Animation[]>();
@@ -55,11 +56,22 @@ export function approachMotion(reduce: MediaQueryList) {
     height = bounds.height;
     current = NaN;
     const center = bounds.width/2;
-    const mobile = bounds.width <= 800;
     const mark = seal.getBoundingClientRect();
+    if (compact.matches) {
+      thread.style.visibility = "";
+      thread.style.clipPath = "";
+      path.style.strokeDasharray = "";
+      for (const { image } of plates) image.style.translate = "";
+      const sign = signature.getBoundingClientRect();
+      const end = sign.top - bounds.top + sign.height * 58/90;
+      const side = 12;
+      const start = mark.bottom - bounds.top;
+      path.setAttribute("d",`M${center} ${start} C${center} ${start+12} ${side} ${start-10} ${side} ${start+26} V${end-40} Q${side} ${end} ${sign.left} ${end}`);
+      return mark;
+    }
     const start = mark.top-bounds.top + mark.width * .767;
     const title = intro.getBoundingClientRect();
-    const side = mobile ? bounds.width*.05 : title.left-36;
+    const side = title.left-36;
     const bend = start+22;
     let d = `M${center} ${start} V${bend-10} q0 10 -10 10 H${side+10} q-10 0 -10 10`;
     let x = side, bottom = title.bottom-bounds.top;
@@ -69,20 +81,18 @@ export function approachMotion(reduce: MediaQueryList) {
       const box = row.getBoundingClientRect();
       plates[i].mid = frame.top-bounds.top+frame.height/2;
       plates[i].height = frame.height;
-      if (!mobile) {
-        const next = i%2 ? (copy.right+frame.left)/2 : (frame.right+copy.left)/2;
-        const y = (bottom+box.top-bounds.top)/2;
-        d += ` V${y-26} C${x} ${y+18} ${next} ${y-18} ${next} ${y+26}`;
-        x = next;
-      }
+      const next = i%2 ? (copy.right+frame.left)/2 : (frame.right+copy.left)/2;
+      const y = (bottom+box.top-bounds.top)/2;
+      d += ` V${y-26} C${x} ${y+18} ${next} ${y-18} ${next} ${y+26}`;
+      x = next;
       bottom = box.bottom-bounds.top;
     }
     const quote = root.querySelector(".endorsement p")!.getBoundingClientRect();
     const sign = signature.getBoundingClientRect();
     const end = sign.top-bounds.top+sign.height*58/90;
-    const left = mobile ? side : Math.min(quote.left-32,sign.left-40);
+    const left = Math.min(quote.left-32,sign.left-40);
     const y = (bottom+quote.top-bounds.top)/2;
-    if (!mobile) d += ` V${y-22} C${x} ${y+15} ${left} ${y-15} ${left} ${y+22}`;
+    d += ` V${y-22} C${x} ${y+15} ${left} ${y-15} ${left} ${y+22}`;
     d += ` V${end-22} Q${left} ${end} ${left+22} ${end} H${sign.left}`;
     path.setAttribute("d",d);
     return mark;

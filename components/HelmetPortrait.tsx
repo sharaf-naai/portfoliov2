@@ -17,10 +17,29 @@ export default function HelmetPortrait({ fr }: { fr: boolean }) {
   const armor = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
+    const mobile = matchMedia(settings.mobile);
+    let cleanup = mount();
+    function reset() {
+      cleanup?.();
+      cleanup = mount();
+    }
+    mobile.addEventListener("change", reset);
+    return () => {
+      mobile.removeEventListener("change", reset);
+      cleanup?.();
+    };
+  }, []);
+
+  function mount() {
     const button = target.current!;
     const motion = matchMedia(settings.reduced);
     const mobile = matchMedia(settings.mobile);
-    let opening = !motion.matches && !mobile.matches;
+    button.disabled = mobile.matches;
+    if (mobile.matches) {
+      button.parentElement!.dataset.phase = "ready";
+      return;
+    }
+    let opening = !motion.matches;
     try {
       if (oncePerSession && sessionStorage.getItem(sessionKey)) opening = false;
     } catch { /* Storage is optional. */ }
@@ -64,7 +83,7 @@ export default function HelmetPortrait({ fr }: { fr: boolean }) {
       portrait.style.setProperty("--glory", Math.max(.15, 1 - amount * (.6 + .8 * amount)).toFixed(3));
     }
     function depth(event?: PointerEvent) {
-      if (event && (opening || event.pointerType !== "mouse" || motion.matches || !visible)) return;
+      if (event && (mobile.matches || opening || event.pointerType !== "mouse" || motion.matches || !visible)) return;
       const rect = hero.getBoundingClientRect();
       portrait.style.setProperty("--dx", event ? (2 * (event.clientX - rect.left) / rect.width - 1) + "px" : "0px");
       portrait.style.setProperty("--dy", event ? (2 * (event.clientY - rect.top) / rect.height - 1) + "px" : "0px");
@@ -151,7 +170,7 @@ export default function HelmetPortrait({ fr }: { fr: boolean }) {
     }
     function endStroke() { brush?.end(); }
     function paint(event: PointerEvent) {
-      if (opening || !face || !event.isPrimary || motion.matches || pinned) return;
+      if (mobile.matches || opening || !face || !event.isPrimary || motion.matches || pinned) return;
       const rect = button.getBoundingClientRect();
       const x = (event.clientX - rect.left) / rect.width;
       const y = (event.clientY - rect.top) / rect.height;
@@ -204,7 +223,6 @@ export default function HelmetPortrait({ fr }: { fr: boolean }) {
     button.addEventListener("click", toggle);
     button.addEventListener("keydown", key);
     button.addEventListener("blur", blur);
-    mobile.addEventListener("change", restore);
     motion.addEventListener("change", restore);
     return () => {
       disposed = true;
@@ -223,18 +241,20 @@ export default function HelmetPortrait({ fr }: { fr: boolean }) {
       button.removeEventListener("click", toggle);
       button.removeEventListener("keydown", key);
       button.removeEventListener("blur", blur);
-      mobile.removeEventListener("change", restore);
       motion.removeEventListener("change", restore);
       output?.canvas.removeEventListener("webglcontextlost", fallback);
       output?.dispose();
       button.replaceChildren();
     };
-  }, []);
+  }
 
   return (
     <div className="portrait" data-phase="human">
-      <Image ref={human} className="human" fill unoptimized preload draggable={false}
-        src="/editorial/honor-unmasked.webp" alt="" />
+      <picture>
+        <source media={settings.mobile} srcSet="/brand/honor-standard.svg" />
+        <Image ref={human} className="human" fill unoptimized loading="eager" fetchPriority="high" draggable={false}
+          src="/editorial/honor-unmasked.webp" alt="" />
+      </picture>
       <Image ref={armor} className="armor" fill unoptimized preload draggable={false}
         src="/editorial/honor-visor.webp"
         alt={fr ? "Portrait de chevalier au heaume d’acier couronné de feuilles d’argent" : "Knight in a steel helmet crowned with silver leaves"} />

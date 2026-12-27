@@ -1,3 +1,4 @@
+import { motion } from "./motion";
 import * as THREE from "three";
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
 
@@ -183,10 +184,13 @@ export function createSculpture(stage: HTMLElement, svg: string) {
   canvas.addEventListener("webglcontextlost", () => stage.removeAttribute("data-ready"));
   return {
     resize(size: number) {
-      const limit = navigator.hardwareConcurrency <= 4 ? 1.25 : 2;
+      const limit = matchMedia(motion.compact).matches || navigator.hardwareConcurrency <= 4 ? 1.25 : 2;
       const ratio = Math.min(devicePixelRatio,limit,1200/size);
       if (renderer.getPixelRatio() !== ratio) renderer.setPixelRatio(ratio);
-      renderer.setSize(size,size,false);
+      // Resetting a canvas clears its last frame, even when its size is unchanged.
+      if (canvas.width !== Math.floor(size * ratio) || canvas.height !== Math.floor(size * ratio)) {
+        renderer.setSize(size,size,false);
+      }
     },
     draw(w: number[], x: number, y: number, hover: number, turn: number, arrival: number, construction: number, gild = 0, press = 0) {
       uniforms.gild.value = gild;

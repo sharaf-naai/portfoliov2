@@ -6,12 +6,12 @@ export function atelierTransition(room: HTMLElement) {
   const intro = studio.querySelector<HTMLElement>(".atelier")!;
   // Both sticky tracks share one viewport of native travel, keeping the anchors in flow.
   const track = studio.querySelector<HTMLElement>(".studio-track")!;
-  studio.parentElement!.style.setProperty("--passage", "100svh");
   const advance = scrollMotion();
   let start = 0, length = 1, width = 1, height = 1, mid = 0, w = 1, h = 1;
   let overflow = 0, lift = 0, last = -1;
 
-  function measure(artWidth: number, artHeight: number, box: DOMRect) {
+  function measure(artWidth: number, artHeight: number, box: DOMRect, compact: boolean) {
+    studio.parentElement!.style.setProperty("--passage", compact ? "0px" : "100svh");
     const bounds = room.getBoundingClientRect();
     length = -parseFloat(getComputedStyle(track).marginTop);
     start = studio.getBoundingClientRect().top + window.scrollY - length;

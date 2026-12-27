@@ -18,7 +18,7 @@ function traceInvitation(section: HTMLElement) {
     const x = pen.right-box.left, y = pen.top-box.top+pen.height*35/90;
     const cx = box.width/2, cy = frame.top-box.top+frame.height/2;
     const r = Math.min(frame.height*.53,cx*.76);
-    const side = cx + Math.min(cx*.92, Math.max(410,cx*.78));
+    const side = matchMedia(motion.compact).matches ? box.width - 12 : cx + Math.min(cx*.92, Math.max(410,cx*.78));
     const top = cy-r;
     line.setAttribute("d",`M${x} ${y} C${side} ${y-(side-x)*.2} ${side} ${y/2} ${side} 0 V${top*.66} Q${side} ${top} ${cx} ${top}`);
     line.style.strokeWidth = String(1.75*pen.width/260);
@@ -75,7 +75,8 @@ export default function Contact({ fr, arrow, mark }: Props) {
   useEffect(() => {
     if (!writing) return;
     const viewport = window.visualViewport;
-    const last = root.current?.querySelector<HTMLElement>("#letter label:last-of-type, .receipt");
+    const short = matchMedia(motion.compact).matches && innerHeight < 680;
+    const last = root.current?.querySelector<HTMLElement>(short ? "#letter label:nth-of-type(2), .receipt" : "#letter label:last-of-type, .receipt");
     if (last?.offsetParent) {
       // Offset coordinates exclude the field's 12px entrance motion.
       const top = last.offsetParent.getBoundingClientRect().top;
@@ -96,8 +97,11 @@ export default function Contact({ fr, arrow, mark }: Props) {
         if (above < 0 || below > 0) window.scrollBy({ top: above < 0 ? above : below, behavior: "instant" });
       });
     }
+    const letter = root.current?.querySelector("#letter");
+    if (matchMedia(motion.compact).matches) letter?.addEventListener("focusin", keepFieldVisible);
     viewport.addEventListener("resize", keepFieldVisible);
     return () => {
+      letter?.removeEventListener("focusin", keepFieldVisible);
       viewport.removeEventListener("resize", keepFieldVisible);
       cancelAnimationFrame(frame);
     };

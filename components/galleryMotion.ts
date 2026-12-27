@@ -10,6 +10,7 @@ export function mountGallery(section: HTMLElement, works: ReturnType<typeof exhi
   const buttons = Array.from(stage.querySelectorAll("button"));
   const transition = haloTransition(section, stage);
   const atelier = atelierTransition(transition.room);
+  const compact = matchMedia(settings.compact);
   const motion = matchMedia(settings.reduced);
   const events = new AbortController();
   const { signal } = events;
@@ -68,8 +69,8 @@ export function mountGallery(section: HTMLElement, works: ReturnType<typeof exhi
       scene?.pause();
     }
     progress = available ? p : 0;
-    if (!visible || document.hidden || atelier.finished()) return;
-    if (p >= .14 && !loaded && !motion.matches) loadScene();
+    if (!visible || document.hidden || (!compact.matches && atelier.finished())) return;
+    if (!compact.matches && p >= .14 && !loaded && !motion.matches) loadScene();
     const warming = prepare && p < .23;
     if (p < .23 && !warming) return;
     prepare = false;
@@ -78,7 +79,7 @@ export function mountGallery(section: HTMLElement, works: ReturnType<typeof exhi
     if (!warming && lastScene === sceneProgress && !interacting) return;
     lastScene = warming ? -1 : sceneProgress;
     // Critically damped spring, integrated analytically to keep the release consistent across frame rates.
-    const rate = pointer >= 0 || wheelEnd ? 38 : 10;
+    const rate = pointer >= 0 || wheelEnd ? 38 : compact.matches ? 17 : 10;
     const delta = position - target;
     const impulse = velocity + rate * delta;
     const decay = Math.exp(-rate * dt);
@@ -103,6 +104,11 @@ export function mountGallery(section: HTMLElement, works: ReturnType<typeof exhi
     buttons.forEach((button, i) => {
       const offset = wrap(i - position + 1.5) - 1.5;
       const distance = Math.abs(offset);
+      if (compact.matches) {
+        button.style.transform = `translate3d(${offset * 104}%,0,0)`;
+        button.style.opacity = String(1 - Math.min(1, distance) * .62);
+        return;
+      }
       const side = Math.min(1, distance);
       const blend = side * side * (3 - 2 * side);
       const aim = available && hover === i && pointer < 0 && !motion.matches ? 1 : 0;
@@ -136,8 +142,8 @@ export function mountGallery(section: HTMLElement, works: ReturnType<typeof exhi
     const box = stage.getBoundingClientRect();
     const styles = getComputedStyle(buttons[0]);
     const w = parseFloat(styles.width), h = parseFloat(styles.height);
-    atelier.measure(w, h, box);
-    transition.measure(w, h, box);
+    atelier.measure(w, h, box, compact.matches);
+    transition.measure(w, h, box, compact.matches);
     if (width !== w || height !== h || measuredWidth !== box.width || measuredHeight !== box.height || !pixelRatio) {
       width = w;
       height = h;
@@ -167,6 +173,7 @@ export function mountGallery(section: HTMLElement, works: ReturnType<typeof exhi
     Promise.all([import("./galleryScene"), ...images.map(img => img.decode())])
       .then(([module]) => {
         if (signal.aborted) return;
+        if (compact.matches) { loaded = false; return; }
         scene = module.createScene(stage, images, works, interact);
         pixelRatio = 0;
         prepare = true;
@@ -179,7 +186,7 @@ export function mountGallery(section: HTMLElement, works: ReturnType<typeof exhi
     if (portrait.getAttribute("data-phase") !== "ready") return;
     ready.disconnect();
     const start = () => {
-      if (!loaded && !motion.matches && !signal.aborted && visible) loadScene();
+      if (!compact.matches && !loaded && !motion.matches && !signal.aborted && visible) loadScene();
     };
     if (window.requestIdleCallback) idle = window.requestIdleCallback(start, { timeout: 600 });
     else idle = window.setTimeout(start, 80);
@@ -205,16 +212,24 @@ export function mountGallery(section: HTMLElement, works: ReturnType<typeof exhi
     } else interact();
   }, { signal });
   function onScroll() {
-    if (!atelier.finished()) wake();
+    if (!compact.matches && !atelier.finished()) wake();
   }
   window.addEventListener("scroll", onScroll, { signal, passive: true });
   document.fonts.addEventListener("loadingdone", resize, { signal });
+  compact.addEventListener("change", () => {
+    scene?.dispose();
+    scene = undefined;
+    loaded = false;
+    buttons.forEach(button => button.style.removeProperty("opacity"));
+    jump(chosen);
+    resize();
+  }, { signal });
   motion.addEventListener("change", resize, { signal });
   resize();
 
   section.querySelectorAll<HTMLButtonElement>(".gallery-controls button").forEach((button, index) => {
     button.addEventListener("pointermove", event => {
-      if (motion.matches || event.pointerType !== "mouse") return;
+      if (compact.matches || motion.matches || event.pointerType !== "mouse") return;
       const sign = index ? 1 : -1;
       button.style.setProperty("--mx", sign * (event.offsetX / button.clientWidth - .5) * 7 + "px");
       button.style.setProperty("--my", sign * (event.offsetY / button.clientHeight - .5) * 7 + "px");
@@ -243,12 +258,12 @@ export function mountGallery(section: HTMLElement, works: ReturnType<typeof exhi
       if (elapsed > 0) speed = damp(speed, (next - target) / elapsed, 30, elapsed / 1000);
       sample = event.timeStamp;
       target = next;
-    } else if (event.pointerType === "mouse") {
+    } else if (!compact.matches && event.pointerType === "mouse") {
       hover = buttons.indexOf((event.target as Element).closest("button")!);
       const rect = stage.getBoundingClientRect();
       cursorX = (event.clientX - rect.left - rect.width / 2) / width;
       cursorY = (event.clientY - rect.top - rect.height / 2) / height;
-    }
+    } else return;
     interact();
   }, { signal });
   stage.addEventListener("pointerleave", () => {

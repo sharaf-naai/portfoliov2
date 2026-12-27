@@ -13,6 +13,7 @@ export function mountSculpture(section: HTMLElement, select: (index: number) => 
   const path = thread.querySelector("path")!;
   const axis = thread.querySelectorAll("path")[1];
   const heading = section.querySelector<HTMLElement>(".chapter-heading")!;
+  const compact = matchMedia(motion.compact);
   const reduce = matchMedia(motion.skipTransitions);
   const approach = approachMotion(reduce);
   let reading = false, distance = 0, scale = 1, bottom = 0;
@@ -103,9 +104,9 @@ export function mountSculpture(section: HTMLElement, select: (index: number) => 
       face.style.filter = exit ? `drop-shadow(0 ${ease(.22,.52,exit)*4}px 4px #000c)` : "";
       approach.root.style.setProperty("--open",String(ease(.42,.87,exit)));
     }
-    if (reading && approach.update(dt,reduced,exit)) wake();
+    if (reading && !compact.matches && approach.update(dt,reduced,exit)) wake();
     if (!visible) return;
-    const position = (scrollY + innerHeight - top)/travel;
+    const position = compact.matches ? 1 : (scrollY + innerHeight - top)/travel;
     const { rendered: p, moving } = advance(position,dt,reduced || position < -.05);
     const entry = reduced ? 1 : ease(.36,.83,p);
     if (p > .55 || reduced) signed = true;
@@ -168,8 +169,8 @@ export function mountSculpture(section: HTMLElement, select: (index: number) => 
       rest();
     }
     wake();
-  },{rootMargin:"0px 0px 140px"});
-  observer.observe(section);
+  },{rootMargin: compact.matches ? "0px" : "0px 0px 140px"});
+  observer.observe(compact.matches ? stage : section);
   const reader = new IntersectionObserver(([entry]) => {
     reading = entry.isIntersecting;
     wake();
@@ -179,7 +180,15 @@ export function mountSculpture(section: HTMLElement, select: (index: number) => 
   for (const el of [section,stage,founder,signature,approach.root]) sizing.observe(el);
   measure();
   window.addEventListener("resize",measure,{signal});
-  window.addEventListener("scroll",wake,{signal,passive:true});
+  function scroll() {
+    if (!compact.matches) wake();
+  }
+  window.addEventListener("scroll",scroll,{signal,passive:true});
+  compact.addEventListener("change", () => {
+    observer.disconnect();
+    observer.observe(compact.matches ? stage : section);
+    measure();
+  }, {signal});
   signature.addEventListener("animationend", () => { signed = true; wake(); },{signal});
   reduce.addEventListener("change",measure,{signal});
   document.addEventListener("visibilitychange",wake,{signal});

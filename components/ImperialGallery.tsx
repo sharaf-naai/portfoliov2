@@ -2,9 +2,20 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { exhibits } from "@/lib/exhibits";
+import { motion } from "./motion";
 import { mountGallery } from "./galleryMotion";
+import MobileSource from "./MobileSource";
 import ChapterHeading from "./ChapterHeading";
 import "./gallery.css";
+
+function Cover({ src, index, preview = false }: { src: string; index: number; preview?: boolean }) {
+  return (
+    <picture>
+      <MobileSource src={src} sizes={index === 0 ? "88vw" : "145vw"} />
+      <img loading={preview ? "eager" : "lazy"} draggable={false} src={src} alt="" />
+    </picture>
+  );
+}
 
 export default function ImperialGallery({ fr }: { fr: boolean }) {
   const works = useMemo(() => exhibits(fr), [fr]);
@@ -25,7 +36,7 @@ export default function ImperialGallery({ fr }: { fr: boolean }) {
       const selected = works.findIndex(item => item.href === location.hash);
       if (selected >= 0) {
         controller.jump(selected);
-        section.current!.scrollIntoView({ behavior: "instant", block: "center" });
+        section.current!.scrollIntoView({ behavior: "instant", block: matchMedia(motion.compact).matches ? "start" : "center" });
       }
       setDetail(selected >= 0);
     }
@@ -81,7 +92,7 @@ export default function ImperialGallery({ fr }: { fr: boolean }) {
                 <button className="exhibit" key={item.href} data-slot={slot}
                   aria-label={`${slot ? (fr ? "Sélectionner" : "Select") : view} — ${item.title}, ${concept}`}
                   onClick={() => slot ? gallery.current?.step(slot) : enter()}>
-                  <img loading="lazy" draggable={false} src={item.cover} alt="" />
+                  <Cover src={item.cover} index={i} />
                   <span>{item.title}</span>
                 </button>
               );
@@ -96,6 +107,7 @@ export default function ImperialGallery({ fr }: { fr: boolean }) {
                   <h3>{item.title}</h3>
                   <i>{item.industry}</i>
                   <small>{item.disciplines}</small>
+                  <small className="mobile-discipline">{item.disciplines.split(" / ")[0]}</small>
                 </div>
               ))}
             </div>
@@ -118,7 +130,7 @@ export default function ImperialGallery({ fr }: { fr: boolean }) {
         {detail && <>
           <button className="gallery-return" onClick={leave}>← &nbsp; {back}</button>
           <div className="preview-cover">
-            <img src={work.cover} alt="" />
+            <Cover src={work.cover} index={index} preview />
             <div>
               <p>{concept} &nbsp; / &nbsp; {work.theme}</p>
               <h2 id="preview-title">{work.title}</h2>

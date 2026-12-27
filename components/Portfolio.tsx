@@ -15,6 +15,7 @@ import { organization, pages } from "@/lib/seo";
 
 import Contact, { FooterEmail } from "./Contact";
 import "./contact.css";
+import "./mobile.css";
 
 type Props = { fr: boolean };
 
@@ -58,8 +59,9 @@ function Hero({ fr }: Props) {
             <Image unoptimized src="/honor.svg" width={568} height={110} alt="HONOR" />
             <span>Web Studios</span>
           </h1>
+          <p className="mobile-intro">{fr ? "Studio indépendant de design et de développement web." : "Independent web design & development studio."}</p>
           <div className="hero-links">
-            <a className="scroll" href="#work">{fr ? nav.links[0].fr : nav.links[0].label} <Arrow /></a>
+            <a className="scroll" href="#work" aria-label={fr ? nav.links[0].fr : nav.links[0].label}><span>{fr ? nav.links[0].fr : nav.links[0].label}</span> <Arrow /></a>
             <a href="#contact">{fr ? "Lancer un projet" : "Begin a project"} <Arrow /></a>
             <a href={whatsappLink(fr)}>WhatsApp <Arrow /></a>
           </div>

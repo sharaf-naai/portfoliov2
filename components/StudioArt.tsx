@@ -1,3 +1,4 @@
+import MobileSource from "./MobileSource";
 import { useEffect, useRef } from "react";
 
 // Exact path from public/brand/honor-standard.svg, inline for the outline trace.
@@ -35,7 +36,10 @@ export function Workspace() {
   return (
     <div className="workspace" aria-hidden="true">
       <div className="workspace-photo">
-        <img src="/studio/atelier.webp" alt="" loading="lazy" />
+        <picture>
+          <MobileSource src="/studio/atelier.webp" sizes="120vw" />
+          <img src="/studio/atelier.webp" width="2200" height="1467" alt="" loading="lazy" />
+        </picture>
         <svg className="monitor" viewBox="0 0 2200 1467">
           <defs>
             <clipPath id="display">

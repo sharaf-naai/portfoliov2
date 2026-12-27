@@ -11,7 +11,12 @@ const numbers = ["I", "II", "III", "IV"];
 export default function ServiceIndex({ fr, services }: { fr: boolean; services: ReturnType<typeof disciplines> }) {
   const root = useRef<HTMLElement>(null);
   const viewer = useRef<ReturnType<typeof mountSculpture> | null>(null);
-  const [active, select] = useState(0);
+  const [active, setActive] = useState(0);
+  const [expanded, setExpanded] = useState(false);
+  function select(index: number) {
+    setExpanded(false);
+    setActive(index);
+  }
   useEffect(() => {
     const controller = mountSculpture(root.current!, select);
     viewer.current = controller;
@@ -27,7 +32,9 @@ export default function ServiceIndex({ fr, services }: { fr: boolean; services: 
         if (next === undefined) return;
         event.preventDefault();
         viewer.current?.choose(next);
-        root.current?.querySelectorAll("button")[next].focus({ preventScroll: true });
+        const button = root.current?.querySelectorAll<HTMLButtonElement>(".discipline-nav button")[next];
+        if (button?.offsetWidth) button.focus({ preventScroll: true });
+        else root.current?.querySelector<HTMLButtonElement>(".service-controls button")?.focus({ preventScroll: true });
       }}>
       <svg className="signature-thread" aria-hidden="true"><path pathLength="1" /><path pathLength="1" /></svg>
       <ChapterHeading index={2} fr={fr} />
@@ -46,11 +53,19 @@ export default function ServiceIndex({ fr, services }: { fr: boolean; services: 
               </div>
               <div className="discipline-work">
                 <h4 className="studio-label">{fr ? "Prestations" : "Deliverables"}</h4>
-                <ul className="studio-body">{work.map(item => <li key={item}>{item}</li>)}</ul>
+                <button className="deliverables" aria-expanded={expanded && i === active} aria-controls={`work-${i}`} onClick={() => setExpanded(!expanded)}>
+                  {fr ? "Voir les prestations" : "View deliverables"} <span aria-hidden="true">{expanded ? "−" : "+"}</span>
+                </button>
+                <ul id={`work-${i}`} className="studio-body">{work.map(item => <li key={item}>{item}</li>)}</ul>
               </div>
             </article>
           );
         })}
+      </div>
+      <div className="service-controls">
+        <button type="button" aria-label={fr ? "Discipline précédente" : "Previous discipline"} onClick={() => viewer.current?.choose((active + 3) % 4)}>←</button>
+        <span aria-live="polite"><span className="sr-only">{services[active].title}</span>0{active + 1} / 04</span>
+        <button type="button" aria-label={fr ? "Discipline suivante" : "Next discipline"} onClick={() => viewer.current?.choose((active + 1) % 4)}>→</button>
       </div>
       <div className="discipline-nav" role="group" aria-labelledby="services-title">
         {services.map(({ title }, i) => (

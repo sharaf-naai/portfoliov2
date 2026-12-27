@@ -1,0 +1,223 @@
+.mobile-intro,.gallery-copy small.mobile-discipline,.service-controls,.deliverables { display: none }
+
+@media (max-width: 800px), (max-width: 1024px) and (pointer: coarse) {
+  body:has(#work) {
+    --edge: clamp(22px,6vw,26px);
+    --section: clamp(72px,20vw,100px);
+    --space: clamp(24px,7vw,36px);
+    --body: clamp(16px,4.15vw,18px);
+    --heading: clamp(42px,12vw,54px);
+    --column: min(100% - 2 * var(--edge),620px);
+  }
+  main .studio-body { font-size: var(--body); line-height: 1.6 }
+  main .studio-label { font-size: 12px; letter-spacing: .12em }
+  main .chapter-number { font-size: 16px; gap: 12px }
+  main .chapter-number::before,main .chapter-number::after { width: 32px }
+  #work .chapter-heading h2,#studio .chapter-heading h2,#services .chapter-heading h2,#process .chapter-heading h2 {
+    font: 500 var(--heading)/1 var(--serif); letter-spacing: -.05em;
+  }
+  #work .chapter-heading h2:lang(fr) { font-size: min(10.7vw,54px) }
+  #home { --travel: max(552px,100svh) }
+  html[data-motion] #home .hero-layer:not([data-away]) { position: absolute }
+  #home .hero-notes,#home .helmet,#home .hero-links a:last-child,.hero-links .scroll span { display: none }
+  #home .hero-top { top: max(12px,env(safe-area-inset-top)); font-size: 13px }
+  #home .languages { gap: .45em }
+  #home .portrait {
+    top: 4%; height: min(75%,154vw,calc(100% - 165px));
+    mask-image: linear-gradient(transparent,#000 12% 65%,transparent);
+  }
+  #home .hero-center { bottom: max(10px,env(safe-area-inset-bottom)); text-align: center }
+  #home .wordmark { gap: 12px }
+  #home .wordmark img { width: min(100%,600px) }
+  .mobile-intro {
+    display: block; margin: clamp(14px,2.7svh,28px) auto 6px; max-width: 27ch;
+    font: 400 var(--body)/1.45 "Studio Geist",sans-serif; letter-spacing: -.01em;
+    text-transform: none; text-wrap: balance; color: #dbd1c3;
+  }
+  #home .hero-links { display: flex; flex-direction: column-reverse; margin: 0 }
+  #home .hero-links a:nth-child(2) { font-size: 23px }
+  #home .hero-links .scroll { justify-content: center; width: 48px; color: var(--antique-gold); font-size: 14px }
+  .hero-links a .arrow { color: var(--antique-gold) }
+  html:has(.mobile-menu[open]) { overflow: hidden }
+  #home .mobile-menu {
+    position: fixed; inset: 0; border: 0; margin: 0; width: 100%; max-width: none;
+    height: 100dvh; max-height: none; overflow: auto; overscroll-behavior: contain;
+    padding: max(12px,env(safe-area-inset-top)) var(--edge) max(24px,env(safe-area-inset-bottom));
+    color: var(--marble-ivory); text-transform: none; letter-spacing: -.02em;
+    background: radial-gradient(ellipse at 85% 48%,#2a0d12,transparent 70%),var(--obsidian);
+  }
+  .mobile-menu[open] { display: flex; flex-direction: column }
+  .mobile-menu::backdrop { background: transparent }
+  .mobile-menu button { align-self: end; width: 48px; min-height: 48px; text-align: center; font: 300 36px/1 "Studio Geist",sans-serif }
+  .mobile-menu nav { width: min(100%,560px); margin: auto; padding-block: 20px }
+  #home .mobile-menu .chapter {
+    display: flex; flex-direction: row; justify-content: start; gap: 12px;
+    min-height: clamp(58px,10svh,96px); font: 500 clamp(32px,9vw,54px)/1 var(--editorial); letter-spacing: -.04em;
+  }
+  .mobile-menu .chapter span:first-child { width: 26px; font-size: 16px; text-align: center }
+  .mobile-menu > div { display: flex; gap: 12px; justify-content: space-between; flex-wrap: wrap; font: 500 16px "Studio Geist",sans-serif }
+  .mobile-menu > div a:first-child { font: italic 500 21px var(--editorial); color: var(--antique-gold) }
+  @media (prefers-reduced-motion: no-preference) {
+    #home .mobile-menu { opacity: 0; transition: opacity .3s,display .3s allow-discrete,overlay .3s allow-discrete !important }
+    #home .mobile-menu[open] { opacity: 1 }
+    @starting-style { #home .mobile-menu[open] { opacity: 0 } }
+  }
+
+  /* The catalogue and workspace share a continuous background and normal flow. */
+  #work { --exploration: 0px; background: linear-gradient(#090808,#100e0d) }
+  #work .gallery-track,#studio .studio-track { margin: 0 }
+  #work .gallery-track::after,#studio .studio-track::after,.halo-frame { display: none }
+  #work .gallery-room {
+    --art: min(88vw,600px); position: relative; min-height: 0; padding: calc(var(--section) * .65) 0 0;
+  }
+  .gallery-room::before { mask-image: linear-gradient(transparent,#000 23% 68%,transparent) }
+  #work .gallery-stage { padding: var(--space) 0 24px; perspective: none !important }
+  #work .exhibit { aspect-ratio: .87 }
+  #work .exhibit img { filter: none; outline: 1px solid #be9f6c }
+  .exhibit::after {
+    content: ""; position: absolute; inset: 3px; pointer-events: none;
+    --rule: linear-gradient(#dec18a 0 0);
+    background: var(--rule) left top,var(--rule) left bottom,var(--rule) right top,var(--rule) right bottom,
+      var(--rule) left top,var(--rule) left bottom,var(--rule) right top,var(--rule) right bottom;
+    background-size: 16px 1px,16px 1px,16px 1px,16px 1px,1px 16px,1px 16px,1px 16px,1px 16px;
+    background-repeat: no-repeat;
+  }
+  #work .exhibit span,.gallery-copy p,.gallery-copy small:not(.mobile-discipline) { display: none }
+  #work .gallery-copy h3 { font-size: clamp(36px,10vw,50px); margin: 0 0 5px }
+  #work .gallery-copy i { font-size: 22px }
+  .gallery-copy small.mobile-discipline { display: block; font-size: 11px; margin-top: 10px; letter-spacing: .12em }
+  #work .gallery-plaque { grid-template-columns: 1fr auto 1fr; row-gap: 3px }
+  #work .gallery-view { font-size: 20px; grid-row: 2; min-height: 48px; margin: 0 }
+  #work .gallery-plaque > small { grid-column: 1/-1; grid-row: 3; font-size: 11px; color: #bab1a6; letter-spacing: .08em }
+  #work .gallery-controls { display: contents }
+  #work .gallery-controls button { grid-row: 4; width: 52px; height: 50px; align-self: center }
+  .gallery-controls button:first-child { grid-column: 1; justify-self: end }
+  .gallery-controls button:last-child { grid-column: 3; justify-self: start }
+  #work .gallery-count { grid-area: 4/2; place-self: center; font-size: 13px; margin: 0 }
+  #work .preview-cover { -webkit-tap-highlight-color: transparent }
+  #work .preview-cover h2 { font-size: min(17vw,92px) }
+  #work .gallery-return { font-size: 12px; top: max(12px,env(safe-area-inset-top)) }
+
+  #studio { --gutter: var(--edge); background: #100e0d }
+  #studio .atelier,#studio .principles,#studio .studio-founder {
+    position: relative; width: var(--column); margin: auto; min-height: 0;
+    display: grid; grid-template-columns: 100%; gap: var(--space); padding: var(--section) 0 0;
+    text-shadow: none; background: transparent;
+  }
+  #studio .atelier::after { display: none }
+  #studio .atelier .chapter-heading { order: -1; justify-items: center; justify-self: center }
+  #studio .workspace { position: relative; aspect-ratio: 1.14; transform: none; mask-image: none; z-index: auto }
+  #studio .philosophy .studio-body { max-width: none }
+  #studio .studio-statement { font-size: clamp(30px,8vw,40px); line-height: 1.06 }
+  #studio .studies { aspect-ratio: 1.18; max-height: none }
+  #studio .principle-list h3 { margin-bottom: 18px }
+  #studio .principle-list button { padding: 17px 0; min-height: 64px }
+  #studio .principle-list strong { font-size: clamp(32px,8vw,40px) }
+  #studio .principle-list button[aria-expanded=false] .studio-body { display: none }
+  #studio .principle-list button[aria-expanded=false] { color: #c5b9a9 }
+  #studio .principle-list button[aria-expanded=false]::after { scale: 0 }
+  #studio .principle-list button[aria-expanded=true] .studio-body { height: auto; margin-top: 14px }
+  #studio .founder-photo { order: -1; aspect-ratio: 1.05; max-height: none }
+  #studio .founder-copy .studio-statement { font-size: var(--heading); word-spacing: .08em; margin: 12px 0 20px }
+  .founder-copy .founder-quote { font-size: clamp(24px,6vw,30px); line-height: 1.2 }
+  #studio .signature { margin-top: 24px }
+
+  #services {
+    --size: min(78vw,480px); min-height: 0; padding: var(--section) var(--edge) 0;
+    gap: 20px; background: linear-gradient(#100e0d,#171312 35%,#100e0c);
+  }
+  #services .sculpture-room { grid-template-rows: auto auto; row-gap: 16px }
+  #services .sculpture-room article { grid-area: 2/1; grid-template-columns: 100%; gap: 8px; text-align: center; width: 100%; align-self: start }
+  #services .discipline-copy .studio-label,#services .discipline-nav,#services .discipline-work h4 { display: none }
+  #services .discipline-copy h3 { font-size: clamp(32px,8.8vw,42px); margin: 0 0 14px }
+  #services .discipline-copy .studio-body { max-width: 40ch; text-wrap: pretty; margin: auto }
+  #services .discipline-work { width: 100% }
+  .deliverables { display: inline-flex; min-height: 48px; align-items: center; gap: .6em; font-size: 16px; color: var(--gold) }
+  .deliverables span { font-size: 21px }
+  #services .discipline-work ul { display: block; width: min(100%,440px); margin: auto; font-size: var(--body) }
+  #services .discipline-work li { border-bottom: 1px solid #c6ab7c40; padding: 12px 0; line-height: 1.4 }
+  #services .deliverables[aria-expanded=false] + ul { display: none }
+  .service-controls { display: flex; align-items: center; justify-content: center; gap: 18px; font: 500 13px Geist,sans-serif; letter-spacing: .1em }
+  .service-controls button { font: 400 30px/1 "Studio Geist",sans-serif; width: 56px; height: 48px; text-align: center }
+
+  #process { --gap: var(--section); padding: var(--section) 0 48px; background: linear-gradient(#100e0c 74%,#090808) }
+  #process .seal { width: 34px; margin-bottom: 24px }
+  .gold-thread { opacity: .24 }
+  #process .approach-intro { margin: 0 auto 44px }
+  #process .approach-intro p { font-size: clamp(24px,6vw,30px) }
+  #process .chapters { width: var(--column); margin: auto; gap: calc(var(--section) * .85) }
+  #process .chapters li { display: grid; gap: 24px }
+  #process .plate { aspect-ratio: 1.22; width: 100%; min-height: 0 }
+  #process .chapter-copy { width: 100%; max-width: none; padding: 0 }
+  #process .chapter-copy span { float: left; font-size: 36px; margin-right: .35em; color: var(--gold) }
+  #process .chapter-copy h3 { font-size: 36px; margin: 0 0 12px }
+  #process .chapter-phrase { font-size: 23px; clear: both }
+  #process .chapter-copy .studio-body { margin: 16px 0 0; font-size: var(--body) }
+  #process .chapter-copy .studio-label { display: none }
+  #process .endorsement { margin-top: 56px }
+  #process .endorsement p { font-size: clamp(24px,6vw,30px); max-width: var(--column); text-wrap: balance }
+  #process .endorsement svg { margin-top: 18px }
+
+  #contact .invitation { min-height: 0; padding: 40px 0 32px; gap: var(--space) }
+  #contact .chapter-heading { width: var(--column); margin: auto }
+  #contact .chapter-heading h2 { font-size: clamp(37px,10.8vw,54px); max-width: none; text-wrap: balance }
+  #contact .chapter-heading h2:lang(fr) { font-size: clamp(36px,9.6vw,52px) }
+  #contact .meeting { height: min(48vw,350px) }
+  #contact .invitation-copy { width: var(--column); margin: auto }
+  #contact .invitation-copy p { font-size: var(--body); padding: 0; margin: 0 auto 20px }
+  #contact .contact-actions { flex-direction: column; gap: 8px }
+  #contact .conversation { font-size: clamp(26px,7.5vw,36px); text-align: center }
+  #contact .alternative { font-size: 17px }
+  @media (prefers-reduced-motion: no-preference) {
+    #contact #letter { transition: grid-template-rows .4s var(--ease-smooth),visibility 0s .4s !important }
+    #contact #letter:not([inert]) { transition-delay: 0s !important }
+  }
+  #letter form,.letter-content::before { width: var(--column) }
+  #letter form { grid-template-columns: 100%; padding: 26px 0 44px }
+  #letter label { margin-bottom: 24px; font-size: 16px }
+  #letter :is(input,textarea) { font-size: 17px }
+  #letter form button { min-height: 52px }
+  .colophon { padding: 0 var(--edge) env(safe-area-inset-bottom); font-size: var(--body) }
+  .colophon .footer-info {
+    display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 44px 0;
+    font-size: 16px; width: min(100%,620px); margin: auto;
+  }
+  .footer-info > div:first-child { grid-column: 1/-1; font-size: var(--body) }
+  .footer-info p { font-size: 30px }
+  .footer-info .footer-links { display: contents }
+  .footer-info .footer-email { grid-area: 2/1/3/-1; margin-block: 22px; justify-content: space-between; text-align: left; gap: 0 8px }
+  .footer-info .footer-email a { font-size: clamp(15px,4vw,18px) }
+  .footer-info .footer-email button { min-height: 44px }
+  .footer-info nav { grid-area: 3/1/8/2; grid-template-rows: subgrid; max-width: none; align-content: start }
+  .footer-info .footer-links > a { grid-column: 2; justify-self: end }
+  .footer-info .footer-links > a.return-home { grid-area: 8/1/9/-1; margin-top: 20px; justify-self: center }
+  .footer-info nav span { flex: none; width: 1.55em }
+  .footer-info a { min-height: 44px }
+  .colophon .legal { font-size: 12px; padding-block: 16px }
+}
+
+@media (max-width: 800px) and (orientation: landscape), (max-width: 1024px) and (pointer: coarse) and (orientation: landscape) {
+  #home { --travel: max(320px,100svh) }
+  #home .portrait {
+    left: 25%; height: min(94%,69vw); top: 6%;
+    mask-image: linear-gradient(transparent,#000 12% 76%,transparent),linear-gradient(90deg,#000 53%,transparent 67%);
+    mask-composite: intersect;
+  }
+  #home .hero-center { left: 48%; top: 56%; bottom: auto; translate: 0 -50% }
+  #home .wordmark { gap: 8px }
+  #home .wordmark img { width: min(100%,85svh) }
+  #home .mobile-intro { font-size: 16px; margin: 14px auto 4px }
+  #home .hero-links a:nth-child(2) { font-size: 21px }
+  #work .gallery-room { --art: min(82vw,720px) }
+  #work .exhibit { aspect-ratio: 1.65 }
+  #work .gallery-copy div { display: block }
+  #services { --size: min(56vw,85svh) }
+  #studio .workspace,#studio .founder-photo,#process .plate { aspect-ratio: 1.55 }
+  @media (max-height: 540px) {
+    #home .mobile-menu { padding-block: 6px 12px }
+    .mobile-menu nav { width: 100%; display: grid; grid-template-columns: 1fr 1fr; padding: 0 }
+    #home .mobile-menu .chapter { font-size: clamp(25px,4.25vw,38px); min-height: 56px; gap: 6px }
+    #home .hero-top { top: 4px }
+    #home .wordmark img { width: min(100%,77svh) }
+  }
+}

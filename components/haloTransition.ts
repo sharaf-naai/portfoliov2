@@ -17,9 +17,13 @@ export function haloTransition(section: HTMLElement, stage: HTMLElement) {
   let scale = 1, lastProgress = -1, lastReduced = false, type = 0;
   let across = 0, stageTop = 0, stageHeight = 0;
 
-  function measure(w: number, h: number, stageBounds: DOMRect) {
+  function measure(w: number, h: number, stageBounds: DOMRect, compact: boolean) {
     lastProgress = -1;
-    distance = home.getBoundingClientRect().height;
+    distance = compact ? 0 : home.getBoundingClientRect().height;
+    if (compact) {
+      section.style.removeProperty("--travel");
+      return;
+    }
     across = stageBounds.width;
     stageTop = stageBounds.top - room.getBoundingClientRect().top;
     stageHeight = stageBounds.height;
@@ -56,7 +60,7 @@ export function haloTransition(section: HTMLElement, stage: HTMLElement) {
   }
 
   function update(reduced: boolean, dt: number) {
-    const position = window.scrollY >= distance - .5 ? 1 : window.scrollY / distance;
+    const position = !distance || window.scrollY >= distance - .5 ? 1 : window.scrollY / distance;
     const { rendered: p, moving } = advance(position, dt, reduced || position >= 1);
     const departure = distance ? p : 0;
     const fade = ease(.15, .41, departure);

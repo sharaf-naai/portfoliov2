@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion } from "./motion";
 import { studio } from "@/lib/content";
 import ChapterHeading from "./ChapterHeading";
 import { Identity, Precision, Signature, Workspace } from "./StudioArt";
@@ -24,7 +25,9 @@ function Principles({ fr }: { fr: boolean }) {
     ["Permanence", "We design identities and websites that keep their character long after fashions change."],
   ];
   const [[active, previous], setStudy] = useState([0, -1]);
+  const [collapsed, setCollapsed] = useState(false);
   function choose(i: number) {
+    if (collapsed) setCollapsed(false);
     if (i !== active) setStudy([i, active]);
   }
   return (
@@ -45,11 +48,16 @@ function Principles({ fr }: { fr: boolean }) {
       <div className="principle-list" role="group" aria-labelledby="principles-title">
         <h3 id="principles-title" className="studio-label">{fr ? "Nos principes" : "Our principles"}</h3>
         {items.map(([name, text], i) => (
-          <button key={name} aria-pressed={i === active} onFocus={() => choose(i)} onClick={() => choose(i)}
-            onPointerMove={event => { if (event.pointerType === "mouse") choose(i); }}>
+          <button key={name} aria-pressed={i === active} aria-expanded={i === active && !collapsed} aria-controls={`principle-${i}`}
+            onFocus={() => { if (!matchMedia(motion.compact).matches) choose(i); }}
+            onClick={() => {
+              if (i === active && matchMedia(motion.compact).matches) setCollapsed(!collapsed);
+              else choose(i);
+            }}
+            onPointerMove={event => { if (event.pointerType === "mouse" && !matchMedia(motion.compact).matches) choose(i); }}>
             <span>{numerals[i]}</span>
             <strong>{name}</strong>
-            <span className="studio-body">{text}</span>
+            <span id={`principle-${i}`} className="studio-body">{text}</span>
           </button>
         ))}
       </div>
