@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { Paths } from "@/lib/navigation";
 import { motion } from "./motion";
 import { nav, whatsappLink } from "@/lib/content";
 
 const chapters = nav.links;
 
-export default function HeroMenu({ fr, children }: { fr: boolean; children: React.ReactNode }) {
+export default function HeroMenu({ fr, children, paths }: { paths?: Paths; fr: boolean; children: React.ReactNode }) {
   const menu = useRef<HTMLElement>(null);
   const sheet = useRef<HTMLDialogElement>(null);
   const [active, setActive] = useState("");
@@ -28,15 +29,16 @@ export default function HeroMenu({ fr, children }: { fr: boolean; children: Reac
     return () => { observer.disconnect(); compact.removeEventListener("change", close); };
   }, []);
 
+  const base = paths ? (fr ? "/fr" : "/") : "";
   const links = chapters.map(link => (
-    <a key={link.href} className="chapter" href={link.href}
+    <a key={link.href} className="chapter" href={base + link.href}
       aria-current={active === link.href ? "location" : undefined}
       onClick={() => { menu.current?.hidePopover(); sheet.current?.close(); }}>
       <span aria-hidden="true">{link.numeral}</span>
       <span>{fr ? link.fr : link.label}</span>
     </a>
   ));
-  const alternate = <LanguageLink fr={fr} href={fr ? "/" : "/fr"} short />;
+  const alternate = <LanguageLink fr={fr} href={fr ? paths?.en ?? "/" : paths?.fr ?? "/fr"} short />;
   const current = <span aria-current="true" lang={fr ? "fr" : "en"}>{fr ? "FR" : "EN"}</span>;
   return (
     <>
@@ -65,7 +67,7 @@ export default function HeroMenu({ fr, children }: { fr: boolean; children: Reac
         <button type="button" aria-label={fr ? "Fermer le menu" : "Close menu"} onClick={() => sheet.current?.close()}>×</button>
         <nav>{links}</nav>
         <div>
-          <a href="#contact" onClick={() => sheet.current?.close()}>{fr ? "Lancer un projet" : "Begin a project"} ↗</a>
+          <a href={base + "#contact"} onClick={() => sheet.current?.close()}>{fr ? "Lancer un projet" : "Begin a project"} ↗</a>
           <a href={whatsappLink(fr)}>WhatsApp ↗</a>
         </div>
       </dialog>

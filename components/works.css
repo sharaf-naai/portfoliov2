@@ -1,0 +1,160 @@
+.exhibition {
+  --rule: 1px solid #c6ab7c40;
+  --gutter: max(22px, var(--edge));
+  margin-inline: var(--gutter);
+  font-size: clamp(16px, 1.18vw, 18px);
+}
+.exhibition :is(h1,h2,h3) {
+  font: 500 clamp(40px,4.2vw,88px)/1 var(--editorial);
+  letter-spacing: -.05em;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+.exhibition header {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: end;
+  gap: 2vw 5vw;
+  padding-block: clamp(32px,5vw,98px) clamp(28px,4vw,78px);
+}
+.exhibition h1 { font-size: clamp(62px,10vw,222px); line-height: .95 }
+.exhibition header p {
+  max-width: 32ch;
+  font: 500 clamp(24px,2.2vw,44px)/1.16 var(--editorial);
+  color: #d8c9b1;
+  text-wrap: pretty;
+}
+.exhibition header nav,.work-visit {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(18px,2vw,42px);
+  font: italic 500 clamp(19px,1.45vw,21px)/1.25 var(--editorial);
+}
+.exhibition header nav { grid-column: 1/-1 }
+.exhibition a { display: inline-flex; align-items: center; gap: .35em; min-height: 46px }
+.exhibition header nav span,.work-index,.work-fields {
+  font: 500 clamp(12px,.94vw,14px)/1.55 Geist,sans-serif;
+  letter-spacing: .035em;
+  color: var(--gold);
+}
+.exhibition :is(section,article) { scroll-margin-top: 4svh }
+.exhibition section { display: grid; border-top: var(--rule) }
+#selected-works { row-gap: 0 }
+#selected-works h2 {
+  font: 500 13px/1.5 Geist,sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 18px 0 26px;
+}
+#selected-works article + article { margin-top: clamp(56px,6vw,120px) }
+#selected-works article {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  align-items: center;
+  gap: 5vw;
+}
+.work-cover { display: block; position: relative; overflow: hidden; width: 100%; aspect-ratio: 4/3 }
+.work-cover img { object-fit: cover }
+#selected-works #aurelle { grid-template-columns: 1fr 1.65fr }
+#aurelle .work-cover { order: 1; box-shadow: 0 0 9vw #b566201c }
+#orves .work-cover { box-shadow: 0 0 9vw #8894a316 }
+#selected-works #varenne { grid-template-columns: 1fr; gap: clamp(22px,3vw,54px) }
+#varenne .work-cover { aspect-ratio: 2.25 }
+#varenne .work-info { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw }
+.work-index { text-transform: uppercase; letter-spacing: .1em }
+.work-info h3 { margin: .2em 0 .09em }
+#selected-works .work-info h3,.exhibition #further-works h2 { font-size: clamp(58px,7.2vw,158px) }
+.work-industry { font: italic 500 clamp(21px,1.75vw,34px)/1.22 var(--editorial); color: #d8c9b1 }
+.work-description { max-width: 47ch; margin-top: 1.2em; line-height: 1.6; color: #dfd9cf; text-wrap: pretty }
+#varenne .work-info .work-description { margin-top: 0 }
+.work-fields { margin-top: 1.2em; color: #bbb5ab; letter-spacing: .015em }
+.work-visit { color: var(--gold); white-space: nowrap }
+#further-works {
+  --gap: clamp(32px,3vw,44px);
+  --small: calc((100% - var(--gap)) * .42);
+  margin-top: var(--breath);
+  grid-template-columns: var(--small) 1fr var(--small);
+  gap: clamp(80px,7vw,110px) var(--gap);
+}
+#further-works h2 { grid-column: 1/-1; margin: .55em 0 -.25em }
+#further-works article { container-type: inline-size }
+#further-works .work-info {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0 16px;
+  margin-top: clamp(20px,2vw,36px);
+}
+#further-works .work-info > div:nth-child(2) { grid-column: 1/-1 }
+#further-works .work-fields { margin-top: .7em }
+#further-works .work-visit { grid-area: 1/2 }
+@container (max-width: 510px) {
+  #further-works .work-info { grid-template-columns: 1fr }
+  #further-works .work-visit { grid-area: auto; justify-self: start }
+}
+@media (min-width: 801px) {
+  #further-works article:is(:nth-of-type(4n+1),:nth-of-type(4n)) { grid-column: span 2 }
+  #further-works .work-cover { height: clamp(320px,32vw,620px); aspect-ratio: auto }
+}
+
+.work-cover { touch-action: pan-y pinch-zoom; user-select: none; isolation: isolate }
+#jouci .work-cover img[data-temporary] { background: #efb070 }
+#mindcare .work-cover img[data-temporary] { background: #bed5e3 }
+.work-cover video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.work-cover img[aria-hidden="true"] { opacity: 0; scale: 1.025 }
+.work-controls {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 8px;
+  color: var(--marble-ivory);
+  opacity: .85;
+  pointer-events: none;
+}
+.work-controls button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 60px;
+  pointer-events: auto;
+  outline-offset: -2px;
+}
+.work-controls button + button svg { rotate: 180deg }
+.work-controls > span {
+  position: absolute;
+  right: 24px;
+  bottom: 18px;
+  font: 500 12px/1.4 Geist,sans-serif;
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) and (pointer: fine) {
+  .work-controls { opacity: 0 }
+  .work-cover:is(:hover,:focus-within) .work-controls { opacity: 1 }
+}
+@media (max-width: 800px) {
+  .exhibition header,#selected-works article,#selected-works #aurelle,#varenne .work-info,#further-works {
+    grid-template-columns: minmax(0,1fr);
+    gap: 22px;
+  }
+  .exhibition h1 { font-size: 16vw }
+  .exhibition header nav { font-size: 18px; gap: 0 16px }
+  #aurelle .work-cover { order: 0 }
+  #varenne .work-cover { aspect-ratio: 1.55 }
+  #further-works { row-gap: 54px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes work-enter { from { opacity: 0; translate: 0 16px } }
+  .work-cover.in-view { animation: work-enter .7s var(--ease-smooth) }
+  .work-controls { transition: opacity .2s }
+  .work-cover img { transition: opacity .45s, scale .45s var(--ease-smooth) }
+  .work-cover img[aria-hidden="false"] { z-index: 1 }
+  .work-cover img[aria-hidden="true"] { transition: opacity 0s .45s, scale 0s .45s }
+  .work-cover video,.work-controls { z-index: 2 }
+  .work-visit span { transition: translate .35s var(--ease-smooth) }
+  .work-visit:hover span { translate: 2px -2px }
+}

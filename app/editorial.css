@@ -1,0 +1,41 @@
+:root {
+  --obsidian: #090808;
+  --gold: #c6ab7c;
+  --antique-gold: var(--gold);
+  --marble-ivory: #ece5d8;
+  --editorial: "EB Garamond",Georgia,serif;
+  --breath: clamp(74px,10vw,190px);
+}
+body { background: var(--obsidian); color: var(--marble-ivory); overflow-x: clip }
+.mast {
+  position: relative; min-height: clamp(78px,11svh,140px);
+  font: 500 14px/1.25 Geist,sans-serif; text-transform: uppercase;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-in { animation: arrive .46s var(--ease-smooth) }
+  @keyframes arrive { from { opacity: .25; translate: 0 9px } }
+}
+.invitation-link {
+  background: radial-gradient(ellipse at 50% 60%,#370d14,transparent 68%);
+  padding: var(--breath) var(--edge); text-align: center;
+  font: 500 clamp(38px,6vw,132px)/1.05 var(--editorial); letter-spacing: -.055em;
+}
+.invitation-link .arrow { width: .65em; height: .65em; color: var(--gold) }
+.invitation-link a:hover .arrow { transform: translate(12%,-12%) }
+
+.mast a,.mast #hero-menu .chapter { display: inline-flex; align-items: center; min-height: 44px }
+.mast a.chapter { flex-direction: column; justify-content: center; gap: 6px }
+@media (max-width: 1050px) { .mast .hero-top .chapter { display: none } }
+@media (max-width: 800px), (max-width: 1024px) and (pointer: coarse) {
+  .mast .mobile-menu {
+    position: fixed; inset: 0; border: 0; margin: 0; width: 100%; max-width: none;
+    height: 100dvh; max-height: none; overflow: auto; overscroll-behavior: contain;
+    padding: max(12px,env(safe-area-inset-top)) var(--edge) max(24px,env(safe-area-inset-bottom));
+    color: var(--marble-ivory); text-transform: none; letter-spacing: -.02em;
+    background: radial-gradient(ellipse at 85% 48%,#2a0d12,transparent 70%),var(--obsidian);
+  }
+  .mast .mobile-menu .chapter {
+    display: flex; flex-direction: row; justify-content: start; gap: 12px;
+    min-height: clamp(58px,10svh,96px); font: 500 clamp(32px,9vw,54px)/1 var(--editorial); letter-spacing: -.04em;
+  }
+}

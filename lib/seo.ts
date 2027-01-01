@@ -55,3 +55,7 @@ export function portfolioMetadata(lang: Language) {
     : pageMetadata(lang, pages, "HONOR Web Studios | Independent Web Design & Development",
         "Independent web design and development studio based in Morocco. We design and build custom websites and web applications for brands worldwide.");
 }
+
+export function absolute(paths: typeof pages) {
+  return { en: origin + paths.en, fr: origin + paths.fr };
+}
